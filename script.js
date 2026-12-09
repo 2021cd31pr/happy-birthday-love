@@ -1,52 +1,61 @@
 (() => {
   'use strict';
 
-  /* ---------------- 1. STARFIELD & SPARKLES BACKGROUND ---------------- */
-  const starCanvas = document.getElementById('starfield');
-  const starCtx = starCanvas.getContext('2d');
-  let stars = [];
+  /* ---------------- 1. SOFT BABY-PINK SPARKLES & PETALS ---------------- */
+  const sparkleCanvas = document.getElementById('sparkle-canvas');
+  const sCtx = sparkleCanvas.getContext('2d');
+  let particles = [];
 
-  function resizeStarfield() {
-    starCanvas.width = window.innerWidth;
-    starCanvas.height = window.innerHeight;
-    const count = Math.min(120, Math.floor((window.innerWidth * window.innerHeight) / 13000));
-    stars = Array.from({ length: count }, () => ({
-      x: Math.random() * starCanvas.width,
-      y: Math.random() * starCanvas.height,
-      r: Math.random() * 1.6 + 0.35,
-      alpha: Math.random() * 0.7 + 0.2,
-      speed: Math.random() * 0.015 + 0.005,
+  function resizeSparkles() {
+    sparkleCanvas.width = window.innerWidth;
+    sparkleCanvas.height = window.innerHeight;
+    const count = Math.min(55, Math.floor((window.innerWidth * window.innerHeight) / 18000));
+    particles = Array.from({ length: count }, () => ({
+      x: Math.random() * sparkleCanvas.width,
+      y: Math.random() * sparkleCanvas.height,
+      r: Math.random() * 2.8 + 1.1,
+      vy: Math.random() * 0.25 + 0.08,
+      vx: (Math.random() - 0.5) * 0.18,
+      alpha: Math.random() * 0.55 + 0.2,
       phase: Math.random() * Math.PI * 2,
-      driftY: Math.random() * 0.14 + 0.03,
-      tint: Math.random() > 0.65 ? '255, 107, 152' : Math.random() > 0.4 ? '255, 158, 125' : '255, 227, 194',
+      isHeart: Math.random() > 0.72,
     }));
   }
 
-  function animateStars(time) {
-    starCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
-    for (const s of stars) {
-      s.y -= s.driftY;
-      if (s.y < -4) {
-        s.y = starCanvas.height + 4;
-        s.x = Math.random() * starCanvas.width;
+  function drawSparkles(t) {
+    sCtx.clearRect(0, 0, sparkleCanvas.width, sparkleCanvas.height);
+    for (const p of particles) {
+      p.y -= p.vy;
+      p.x += p.vx + Math.sin(t * 0.001 + p.phase) * 0.12;
+      if (p.y < -12) {
+        p.y = sparkleCanvas.height + 12;
+        p.x = Math.random() * sparkleCanvas.width;
       }
-      const twinkle = 0.4 + 0.6 * Math.sin(time * 0.0014 * (s.speed * 100) + s.phase);
-      starCtx.beginPath();
-      starCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      starCtx.fillStyle = `rgba(${s.tint}, ${(s.alpha * twinkle).toFixed(3)})`;
-      starCtx.fill();
+      const pulse = 0.55 + 0.45 * Math.sin(t * 0.002 + p.phase);
+      sCtx.globalAlpha = p.alpha * pulse;
+      if (p.isHeart) {
+        sCtx.fillStyle = '#f25c8e';
+        sCtx.font = `${Math.round(p.r * 5.2)}px serif`;
+        sCtx.fillText('♥', p.x, p.y);
+      } else {
+        sCtx.beginPath();
+        sCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        sCtx.fillStyle = '#ffffff';
+        sCtx.fill();
+      }
     }
-    requestAnimationFrame(animateStars);
+    sCtx.globalAlpha = 1;
+    requestAnimationFrame(drawSparkles);
   }
 
-  resizeStarfield();
-  window.addEventListener('resize', resizeStarfield);
-  requestAnimationFrame(animateStars);
+  resizeSparkles();
+  window.addEventListener('resize', resizeSparkles);
+  requestAnimationFrame(drawSparkles);
 
   /* ---------------- 2. CONFETTI BURST ENGINE ---------------- */
   const confettiCanvas = document.getElementById('confetti-canvas');
-  const confettiCtx = confettiCanvas.getContext('2d');
-  let confettiPieces = [];
+  const cCtx = confettiCanvas.getContext('2d');
+  let confetti = [];
   let confettiRunning = false;
 
   function resizeConfetti() {
@@ -56,23 +65,23 @@
   resizeConfetti();
   window.addEventListener('resize', resizeConfetti);
 
-  function launchConfetti(originX = window.innerWidth / 2, originY = window.innerHeight * 0.45, amount = 115) {
-    const palette = ['#ffe3c2', '#ff6b98', '#ff9e7d', '#ffcc4d', '#fff4ea', '#e83e74'];
+  function launchConfetti(x = window.innerWidth / 2, y = window.innerHeight * 0.45, amount = 110) {
+    const palette = ['#ff6b98', '#ff9abb', '#ffffff', '#ffd1e0', '#f25c8e', '#ffe082'];
     for (let i = 0; i < amount; i++) {
       const angle = Math.random() * Math.PI * 2;
-      const velocity = Math.random() * 9.5 + 3.2;
-      confettiPieces.push({
-        x: originX,
-        y: originY,
-        vx: Math.cos(angle) * velocity,
-        vy: Math.sin(angle) * velocity - 4.5,
+      const speed = Math.random() * 8.5 + 3;
+      confetti.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 4,
         w: Math.random() * 8 + 4,
         h: Math.random() * 5 + 3,
         color: palette[Math.floor(Math.random() * palette.length)],
-        rotation: Math.random() * 360,
-        vr: (Math.random() - 0.5) * 11,
+        rot: Math.random() * 360,
+        vr: (Math.random() - 0.5) * 10,
         life: 1,
-        decay: Math.random() * 0.0085 + 0.0055,
+        decay: Math.random() * 0.009 + 0.006,
       });
     }
     if (!confettiRunning) {
@@ -82,108 +91,174 @@
   }
 
   function stepConfetti() {
-    confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-    confettiPieces = confettiPieces.filter((p) => p.life > 0);
-    for (const p of confettiPieces) {
+    cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    confetti = confetti.filter((p) => p.life > 0);
+    for (const p of confetti) {
       p.x += p.vx;
       p.y += p.vy;
       p.vy += 0.19;
       p.vx *= 0.99;
-      p.rotation += p.vr;
+      p.rot += p.vr;
       p.life -= p.decay;
 
-      confettiCtx.save();
-      confettiCtx.globalAlpha = Math.max(0, p.life);
-      confettiCtx.translate(p.x, p.y);
-      confettiCtx.rotate((p.rotation * Math.PI) / 180);
-      confettiCtx.fillStyle = p.color;
-      confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-      confettiCtx.restore();
+      cCtx.save();
+      cCtx.globalAlpha = Math.max(0, p.life);
+      cCtx.translate(p.x, p.y);
+      cCtx.rotate((p.rot * Math.PI) / 180);
+      cCtx.fillStyle = p.color;
+      cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      cCtx.restore();
     }
-
-    if (confettiPieces.length > 0) {
+    if (confetti.length > 0) {
       requestAnimationFrame(stepConfetti);
     } else {
       confettiRunning = false;
-      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
     }
   }
 
-  /* ---------------- 3. FLOATING HEART BURST ON INTERACTION ---------------- */
-  function spawnFloatingHearts(x, y, count = 4) {
-    const glyphs = ['♥', '♥️', '✨', '🫂'];
-    for (let i = 0; i < count; i++) {
-      const el = document.createElement('span');
-      el.className = 'floating-heart';
-      el.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
-      el.style.left = `${x + (Math.random() - 0.5) * 44}px`;
-      el.style.top = `${y + (Math.random() - 0.5) * 20}px`;
-      el.style.animationDelay = `${i * 0.06}s`;
-      document.body.appendChild(el);
-      setTimeout(() => el.remove(), 1250);
-    }
+  /* ---------------- 3. STAGE NAVIGATION (ZERO SCROLL) ---------------- */
+  const stages = Array.from(document.querySelectorAll('.stage'));
+  const stepPills = Array.from(document.querySelectorAll('.step-pill'));
+  let activeStage = 0;
+
+  function goToStage(num) {
+    activeStage = num;
+    stages.forEach((s) => {
+      s.classList.toggle('is-active', Number(s.dataset.stage) === num);
+    });
+    stepPills.forEach((pill) => {
+      pill.classList.toggle('is-active', Number(pill.dataset.go) === num);
+    });
   }
 
-  /* ---------------- 4. OPENING ENVELOPE CURTAIN ---------------- */
-  const introOverlay = document.getElementById('intro-overlay');
-  const openGiftBtn = document.getElementById('open-gift-btn');
-
-  openGiftBtn.addEventListener('click', () => {
-    introOverlay.classList.add('is-opened');
-    launchConfetti(window.innerWidth * 0.35, window.innerHeight * 0.45, 70);
-    launchConfetti(window.innerWidth * 0.65, window.innerHeight * 0.45, 70);
-    setTimeout(() => {
-      introOverlay.setAttribute('aria-hidden', 'true');
-    }, 850);
+  document.querySelectorAll('[data-go]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      goToStage(Number(btn.dataset.go));
+    });
   });
 
-  /* ---------------- 5. SCROLL REVEAL ---------------- */
-  const revealItems = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12 }
-  );
-  revealItems.forEach((el) => observer.observe(el));
+  document.getElementById('start-journey-btn').addEventListener('click', () => {
+    launchConfetti(window.innerWidth / 2, window.innerHeight * 0.45, 95);
+    goToStage(1);
+  });
 
-  /* ---------------- 6. VOICE NOTE PLAYER + LIVE WAVEFORM ---------------- */
+  /* ---------------- 4. STAGE 1: CAKE & CANDLES ---------------- */
+  const cakeBox = document.getElementById('cake-box');
+  const blowBtn = document.getElementById('blow-btn');
+  const toPhotosBtn = document.getElementById('to-photos-btn');
+  const cakeWishMsg = document.getElementById('cake-wish-msg');
+  const cakeHint = document.getElementById('cake-hint');
+  let candlesBlown = false;
+
+  blowBtn.addEventListener('click', () => {
+    if (!candlesBlown) {
+      candlesBlown = true;
+      cakeBox.classList.add('is-blown');
+      cakeWishMsg.classList.remove('hidden');
+      toPhotosBtn.classList.remove('hidden');
+      blowBtn.querySelector('span').textContent = 'Relight Candles 🕯️';
+      cakeHint.textContent = 'Wish locked in for 10 December ✨';
+      const rect = cakeBox.getBoundingClientRect();
+      launchConfetti(rect.left + rect.width / 2, rect.top + 20, 140);
+    } else {
+      candlesBlown = false;
+      cakeBox.classList.remove('is-blown');
+      cakeWishMsg.classList.add('hidden');
+      blowBtn.querySelector('span').textContent = 'Blow Out Candles ✨';
+      cakeHint.textContent = 'Close your eyes, make a birthday wish, and blow out the candles.';
+    }
+  });
+
+  toPhotosBtn.addEventListener('click', () => goToStage(2));
+
+  /* ---------------- 5. STAGE 2: IMAGES STORY DECK ---------------- */
+  const photos = [
+    { src: 'assets/photos/photo-1.jpg', caption: 'Riding into every adventure with you' },
+    { src: 'assets/photos/photo-2.jpg', caption: 'My warmest place, even in the mountains' },
+    { src: 'assets/photos/photo-3.jpg', caption: 'Just being goofy together is my favorite thing' },
+    { src: 'assets/photos/photo-4.jpg', caption: 'Looking at you like you\'re my whole world' },
+    { src: 'assets/photos/photo-5.jpg', caption: 'Traditions, blessings & your hands making a heart' },
+    { src: 'assets/photos/photo-6.jpg', caption: 'Night drives & endless main-character energy' },
+    { src: 'assets/photos/photo-7.jpg', caption: 'Always looking up to you — literally & always' },
+    { src: 'assets/photos/photo-8.jpg', caption: 'Your protective arm around me = home' },
+    { src: 'assets/photos/photo-9.jpg', caption: 'Under a sky full of stars, you\'re still my favorite view ♥' },
+  ];
+
+  const deckImg = document.getElementById('deck-img');
+  const deckCaption = document.getElementById('deck-caption');
+  const photoCounter = document.getElementById('photo-counter');
+  const polaroidFrame = document.getElementById('polaroid-frame');
+  const photoDotsWrap = document.getElementById('photo-dots');
+  let photoIdx = 0;
+
+  const photoDots = photos.map((_, i) => {
+    const d = document.createElement('span');
+    d.className = `dot-ind${i === 0 ? ' is-active' : ''}`;
+    photoDotsWrap.appendChild(d);
+    return d;
+  });
+
+  function renderPhoto(idx) {
+    photoIdx = (idx + photos.length) % photos.length;
+    polaroidFrame.classList.add('is-swapping');
+    setTimeout(() => {
+      const item = photos[photoIdx];
+      deckImg.src = item.src;
+      deckImg.alt = item.caption;
+      deckCaption.textContent = item.caption;
+      photoCounter.textContent = `${photoIdx + 1} / ${photos.length}`;
+      photoDots.forEach((d, i) => d.classList.toggle('is-active', i === photoIdx));
+      polaroidFrame.classList.remove('is-swapping');
+    }, 170);
+  }
+
+  // Init first photo caption
+  deckCaption.textContent = photos[0].caption;
+
+  document.getElementById('photo-prev').addEventListener('click', () => renderPhoto(photoIdx - 1));
+  document.getElementById('photo-next').addEventListener('click', () => renderPhoto(photoIdx + 1));
+
+  // Touch swipe on photo deck
+  const photoDeck = document.getElementById('photo-deck');
+  let pTouchX = 0;
+  photoDeck.addEventListener('touchstart', (e) => {
+    pTouchX = e.changedTouches[0].screenX;
+  }, { passive: true });
+  photoDeck.addEventListener('touchend', (e) => {
+    const diff = e.changedTouches[0].screenX - pTouchX;
+    if (Math.abs(diff) > 38) {
+      renderPhoto(diff > 0 ? photoIdx - 1 : photoIdx + 1);
+    }
+  }, { passive: true });
+
+  /* ---------------- 6. STAGE 3: VOICE NOTE PLAYER ---------------- */
   const audio = document.getElementById('birthday-audio');
-  const playerCard = document.querySelector('.voice-player-card');
-  const playPauseBtn = document.getElementById('play-pause-btn');
-  const iconPlay = playPauseBtn.querySelector('.icon-play');
-  const iconPause = playPauseBtn.querySelector('.icon-pause');
+  const voiceBox = document.getElementById('voice-box');
+  const playBtn = document.getElementById('play-btn');
+  const iconPlay = playBtn.querySelector('.icon-play');
+  const iconPause = playBtn.querySelector('.icon-pause');
   const audioSeek = document.getElementById('audio-seek');
   const seekFill = document.getElementById('seek-fill');
   const currentTimeEl = document.getElementById('current-time');
   const totalTimeEl = document.getElementById('total-time');
   const waveformBarsWrap = document.getElementById('waveform-bars');
-  const heroPlayCta = document.getElementById('hero-play-cta');
+  const topAudioPill = document.getElementById('top-audio-pill');
+  const topAudioLabel = document.getElementById('top-audio-label');
 
-  const miniPlayer = document.getElementById('mini-player');
-  const miniPlayBtn = document.getElementById('mini-play-btn');
-  const miniIconPlay = miniPlayBtn.querySelector('.mini-icon-play');
-  const miniIconPause = miniPlayBtn.querySelector('.mini-icon-pause');
-  const miniTime = document.getElementById('mini-time');
-
-  const BAR_COUNT = window.innerWidth < 480 ? 32 : 44;
-  const baseHeights = Array.from({ length: BAR_COUNT }, (_, i) => {
-    const wave = Math.sin(i * 0.48) * 0.35 + Math.cos(i * 0.92) * 0.25 + 0.55;
-    return Math.max(22, Math.min(92, Math.round(wave * 82)));
+  const BAR_COUNT = 34;
+  const barHeights = Array.from({ length: BAR_COUNT }, (_, i) => {
+    const w = Math.sin(i * 0.48) * 0.35 + Math.cos(i * 0.92) * 0.25 + 0.55;
+    return Math.max(24, Math.min(92, Math.round(w * 82)));
   });
 
   waveformBarsWrap.innerHTML = '';
-  const waveBars = baseHeights.map((h) => {
-    const bar = document.createElement('span');
-    bar.className = 'wave-bar';
-    bar.style.height = `${h}%`;
-    waveformBarsWrap.appendChild(bar);
-    return bar;
+  const waveBars = barHeights.map((h) => {
+    const b = document.createElement('span');
+    b.className = 'wave-bar';
+    b.style.height = `${h}%`;
+    waveformBarsWrap.appendChild(b);
+    return b;
   });
 
   function formatTime(sec) {
@@ -193,13 +268,11 @@
     return `${m}:${s < 10 ? '0' : ''}${s}`;
   }
 
-  function updatePlayIcons(isPlaying) {
-    playerCard.classList.toggle('is-playing', isPlaying);
-    iconPlay.classList.toggle('hidden', isPlaying);
-    iconPause.classList.toggle('hidden', !isPlaying);
-    miniIconPlay.classList.toggle('hidden', isPlaying);
-    miniIconPause.classList.toggle('hidden', !isPlaying);
-    playPauseBtn.setAttribute('aria-label', isPlaying ? 'Pause voice note' : 'Play voice note');
+  function setPlayUI(playing) {
+    voiceBox.classList.toggle('is-playing', playing);
+    iconPlay.classList.toggle('hidden', playing);
+    iconPause.classList.toggle('hidden', !playing);
+    topAudioLabel.textContent = playing ? 'Pause' : 'Play';
   }
 
   function toggleAudio() {
@@ -210,69 +283,51 @@
     }
   }
 
-  playPauseBtn.addEventListener('click', toggleAudio);
-  miniPlayBtn.addEventListener('click', toggleAudio);
+  playBtn.addEventListener('click', toggleAudio);
+  topAudioPill.addEventListener('click', toggleAudio);
 
-  heroPlayCta.addEventListener('click', (e) => {
-    e.preventDefault();
-    document.getElementById('voice-note').scrollIntoView({ behavior: 'smooth' });
-    if (audio.paused) {
-      audio.play().catch(() => {});
-    }
-  });
-
-  // Tap directly on waveform bars to seek
   waveformBarsWrap.addEventListener('click', (e) => {
     const rect = waveformBarsWrap.getBoundingClientRect();
     const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-    const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 97;
-    audio.currentTime = ratio * duration;
-    if (audio.paused) {
-      audio.play().catch(() => {});
-    }
+    const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 97;
+    audio.currentTime = ratio * dur;
+    if (audio.paused) audio.play().catch(() => {});
   });
 
   let eqFrame = null;
-  function animateEqualizer(now) {
+  function stepEqualizer(now) {
     if (audio.paused) {
-      waveBars.forEach((b) => {
-        b.style.transform = 'scaleY(1)';
-      });
+      waveBars.forEach((b) => { b.style.transform = 'scaleY(1)'; });
       eqFrame = null;
       return;
     }
-    const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 97;
-    const activeIndex = Math.floor((audio.currentTime / duration) * waveBars.length);
-
-    waveBars.forEach((bar, idx) => {
-      if (idx <= activeIndex + 2 && idx >= activeIndex - 4) {
+    const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 97;
+    const activeIdx = Math.floor((audio.currentTime / dur) * waveBars.length);
+    waveBars.forEach((b, idx) => {
+      if (idx <= activeIdx + 2 && idx >= activeIdx - 3) {
         const bounce = 1 + 0.28 * Math.abs(Math.sin(now * 0.008 + idx * 0.7));
-        bar.style.transform = `scaleY(${bounce.toFixed(2)})`;
+        b.style.transform = `scaleY(${bounce.toFixed(2)})`;
       } else {
-        bar.style.transform = 'scaleY(1)';
+        b.style.transform = 'scaleY(1)';
       }
     });
-    eqFrame = requestAnimationFrame(animateEqualizer);
+    eqFrame = requestAnimationFrame(stepEqualizer);
   }
 
   audio.addEventListener('loadedmetadata', () => {
-    if (Number.isFinite(audio.duration)) {
-      totalTimeEl.textContent = formatTime(audio.duration);
-    }
+    if (Number.isFinite(audio.duration)) totalTimeEl.textContent = formatTime(audio.duration);
   });
 
   audio.addEventListener('play', () => {
-    updatePlayIcons(true);
-    miniPlayer.classList.remove('hidden');
-    if (!eqFrame) eqFrame = requestAnimationFrame(animateEqualizer);
+    setPlayUI(true);
+    topAudioPill.classList.remove('hidden');
+    if (!eqFrame) eqFrame = requestAnimationFrame(stepEqualizer);
   });
 
-  audio.addEventListener('pause', () => {
-    updatePlayIcons(false);
-  });
+  audio.addEventListener('pause', () => setPlayUI(false));
 
   audio.addEventListener('ended', () => {
-    updatePlayIcons(false);
+    setPlayUI(false);
     audioSeek.value = 0;
     seekFill.style.width = '0%';
     waveBars.forEach((b) => {
@@ -282,174 +337,146 @@
   });
 
   audio.addEventListener('timeupdate', () => {
-    const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 97;
-    const progress = (audio.currentTime / duration) * 100;
-    audioSeek.value = progress;
-    seekFill.style.width = `${progress}%`;
+    const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 97;
+    const pct = (audio.currentTime / dur) * 100;
+    audioSeek.value = pct;
+    seekFill.style.width = `${pct}%`;
+    currentTimeEl.textContent = formatTime(audio.currentTime);
+    totalTimeEl.textContent = formatTime(dur);
 
-    const currentStr = formatTime(audio.currentTime);
-    const totalStr = formatTime(duration);
-    currentTimeEl.textContent = currentStr;
-    totalTimeEl.textContent = totalStr;
-    miniTime.textContent = `${currentStr} / ${totalStr}`;
-
-    const activeIndex = Math.floor((progress / 100) * waveBars.length);
-    waveBars.forEach((bar, idx) => {
-      bar.classList.toggle('is-played', idx <= activeIndex);
-    });
+    const activeIdx = Math.floor((pct / 100) * waveBars.length);
+    waveBars.forEach((b, idx) => b.classList.toggle('is-played', idx <= activeIdx));
   });
 
   audioSeek.addEventListener('input', () => {
-    const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 97;
+    const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 97;
     const pct = Number(audioSeek.value);
-    audio.currentTime = (pct / 100) * duration;
+    audio.currentTime = (pct / 100) * dur;
     seekFill.style.width = `${pct}%`;
   });
 
-  // Expandable voice note highlights
-  const toggleHighlightsBtn = document.getElementById('toggle-highlights-btn');
-  const voiceHighlights = document.getElementById('voice-highlights');
-
-  toggleHighlightsBtn.addEventListener('click', () => {
-    const isExpanded = toggleHighlightsBtn.getAttribute('aria-expanded') === 'true';
-    toggleHighlightsBtn.setAttribute('aria-expanded', String(!isExpanded));
-    voiceHighlights.classList.toggle('hidden', isExpanded);
+  // Highlights Modal
+  const highlightsModal = document.getElementById('highlights-modal');
+  document.getElementById('open-highlights-btn').addEventListener('click', () => {
+    highlightsModal.classList.remove('hidden');
+  });
+  document.getElementById('close-highlights-btn').addEventListener('click', () => {
+    highlightsModal.classList.add('hidden');
+  });
+  highlightsModal.addEventListener('click', (e) => {
+    if (e.target === highlightsModal) highlightsModal.classList.add('hidden');
   });
 
-  /* ---------------- 7. INTERACTIVE HEART TAPS & LOVE NOTES JAR ---------------- */
-  document.querySelectorAll('.reason-card').forEach((card) => {
-    card.addEventListener('click', (e) => {
-      const x = e.clientX || card.getBoundingClientRect().left + card.offsetWidth / 2;
-      const y = e.clientY || card.getBoundingClientRect().top + card.offsetHeight / 2;
-      spawnFloatingHearts(x, y, 5);
-    });
-  });
-
-  const heroFrame = document.getElementById('hero-frame');
-  if (heroFrame) {
-    heroFrame.addEventListener('click', (e) => {
-      const x = e.clientX || heroFrame.getBoundingClientRect().left + heroFrame.offsetWidth / 2;
-      const y = e.clientY || heroFrame.getBoundingClientRect().top + heroFrame.offsetHeight / 2;
-      spawnFloatingHearts(x, y, 6);
-    });
-  }
-
-  const loveNotes = [
-    '"Mangalam, you are the best thing that has ever happened to me."',
-    '"I hope this year brings you millions of reasons to smile — and one of them should be me."',
-    '"I love your protective side, and I love how deeply you care ♥️"',
-    '"I love how effortlessly even your voice can make my day."',
-    '"Wishing every single thing you have been working on works out beautifully for you."',
-    '"Sending you a million hugs, kisses, aur bahut bahut bahut saara pyaar 🫂♥️"',
-    '"I love you simply because you\'re you, Mangalam, and I wouldn\'t want you to be anyone else."',
+  /* ---------------- 7. STAGE 4: TEXT CARDS STACK ---------------- */
+  const textCards = [
+    {
+      emoji: '✨',
+      label: 'Reason #1',
+      body: 'I love you simply because you\'re you, and I wouldn\'t want you to be anyone else.',
+      sign: 'Always my favorite ♥',
+    },
+    {
+      emoji: '♥️',
+      label: 'Reason #2',
+      body: 'I love your protective side, and I love how deeply you care ♥️',
+      sign: 'My safest place 🫂',
+    },
+    {
+      emoji: '🎙️',
+      label: 'Reason #3',
+      body: 'I love how effortlessly even your voice can make my entire day.',
+      sign: 'Every single time ♥',
+    },
+    {
+      emoji: '🫂',
+      label: 'Reason #4',
+      body: 'I love you for all the things you areeeeee 🫂♥️',
+      sign: 'Everything you are ♥',
+    },
+    {
+      emoji: '🌸',
+      label: 'My Wish For Your Year',
+      body: 'I hope this year brings you millions of reasons to smile — and one of them will always be me. May everything you\'ve been working on work out beautifully.',
+      sign: 'Rooting for you always ✨',
+    },
+    {
+      emoji: '🎀',
+      label: '10 December · Happy Birthday',
+      body: 'Happy Birthday, Mangalam! Sending you a million hugs, kisses, aur bahut bahut bahut saara pyaar.',
+      sign: 'Forever Yours ♥🫂',
+    },
   ];
 
-  const loveNoteDisplay = document.getElementById('love-note-display');
-  const nextNoteBtn = document.getElementById('next-note-btn');
-  let noteIndex = 0;
+  const cardPanel = document.getElementById('love-card-panel');
+  const cardEmoji = document.getElementById('card-emoji');
+  const cardLabel = document.getElementById('card-label');
+  const cardBody = document.getElementById('card-body');
+  const cardSign = document.getElementById('card-sign');
+  const textCounter = document.getElementById('text-counter');
+  const textDotsWrap = document.getElementById('text-dots');
+  let cardIdx = 0;
 
-  nextNoteBtn.addEventListener('click', (e) => {
-    noteIndex = (noteIndex + 1) % loveNotes.length;
-    const rect = nextNoteBtn.getBoundingClientRect();
-    spawnFloatingHearts(e.clientX || rect.left + rect.width / 2, e.clientY || rect.top, 4);
-    loveNoteDisplay.style.opacity = '0';
-    loveNoteDisplay.style.transform = 'translateY(4px)';
+  const textDots = textCards.map((_, i) => {
+    const d = document.createElement('span');
+    d.className = `dot-ind${i === 0 ? ' is-active' : ''}`;
+    textDotsWrap.appendChild(d);
+    return d;
+  });
+
+  function renderTextCard(idx) {
+    cardIdx = (idx + textCards.length) % textCards.length;
+    cardPanel.classList.add('is-flipping');
     setTimeout(() => {
-      loveNoteDisplay.textContent = loveNotes[noteIndex];
-      loveNoteDisplay.style.opacity = '1';
-      loveNoteDisplay.style.transform = 'translateY(0)';
-    }, 190);
-  });
-
-  /* ---------------- 8. PHOTO LIGHTBOX ---------------- */
-  const photoCards = Array.from(document.querySelectorAll('.photo-card'));
-  const lightbox = document.getElementById('lightbox');
-  const lightboxImg = document.getElementById('lightbox-img');
-  const lightboxCaption = document.getElementById('lightbox-caption');
-  const lightboxCounter = document.getElementById('lightbox-counter');
-  const lightboxClose = document.getElementById('lightbox-close');
-  const lightboxPrev = document.getElementById('lightbox-prev');
-  const lightboxNext = document.getElementById('lightbox-next');
-  let currentPhotoIndex = 0;
-
-  const galleryItems = photoCards.map((card) => ({
-    src: card.querySelector('img').getAttribute('src'),
-    alt: card.querySelector('img').getAttribute('alt'),
-    caption: card.querySelector('.photo-caption').textContent.trim(),
-  }));
-
-  function showLightbox(index) {
-    currentPhotoIndex = (index + galleryItems.length) % galleryItems.length;
-    const item = galleryItems[currentPhotoIndex];
-    lightboxImg.src = item.src;
-    lightboxImg.alt = item.alt;
-    lightboxCaption.textContent = item.caption;
-    lightboxCounter.textContent = `${currentPhotoIndex + 1} / ${galleryItems.length}`;
-    lightbox.classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
+      const c = textCards[cardIdx];
+      cardEmoji.textContent = c.emoji;
+      cardLabel.textContent = c.label;
+      cardBody.textContent = c.body;
+      cardSign.textContent = c.sign;
+      textCounter.textContent = `${cardIdx + 1} / ${textCards.length}`;
+      textDots.forEach((d, i) => d.classList.toggle('is-active', i === cardIdx));
+      cardPanel.classList.remove('is-flipping');
+      if (cardIdx === textCards.length - 1) {
+        launchConfetti(window.innerWidth / 2, window.innerHeight * 0.4, 70);
+      }
+    }, 180);
   }
 
-  function closeLightbox() {
-    lightbox.classList.add('hidden');
-    document.body.style.overflow = '';
-  }
+  // Initialize first text card
+  cardEmoji.textContent = textCards[0].emoji;
+  cardLabel.textContent = textCards[0].label;
+  cardBody.textContent = textCards[0].body;
+  cardSign.textContent = textCards[0].sign;
 
-  photoCards.forEach((card, idx) => {
-    card.addEventListener('click', () => showLightbox(idx));
-  });
+  document.getElementById('card-prev').addEventListener('click', () => renderTextCard(cardIdx - 1));
+  document.getElementById('card-next').addEventListener('click', () => renderTextCard(cardIdx + 1));
 
-  lightboxClose.addEventListener('click', closeLightbox);
-  lightboxPrev.addEventListener('click', () => showLightbox(currentPhotoIndex - 1));
-  lightboxNext.addEventListener('click', () => showLightbox(currentPhotoIndex + 1));
-
-  lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) closeLightbox();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (lightbox.classList.contains('hidden')) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') showLightbox(currentPhotoIndex - 1);
-    if (e.key === 'ArrowRight') showLightbox(currentPhotoIndex + 1);
-  });
-
-  // Mobile swipe left/right/down inside lightbox
-  let touchStartX = 0;
-  let touchStartY = 0;
-  lightbox.addEventListener('touchstart', (e) => {
-    touchStartX = e.changedTouches[0].screenX;
-    touchStartY = e.changedTouches[0].screenY;
+  // Swipe support on text card stack
+  const textDeck = document.getElementById('text-deck');
+  let tTouchX = 0;
+  textDeck.addEventListener('touchstart', (e) => {
+    tTouchX = e.changedTouches[0].screenX;
   }, { passive: true });
-
-  lightbox.addEventListener('touchend', (e) => {
-    const diffX = e.changedTouches[0].screenX - touchStartX;
-    const diffY = e.changedTouches[0].screenY - touchStartY;
-    if (Math.abs(diffY) > 75 && Math.abs(diffY) > Math.abs(diffX)) {
-      closeLightbox();
-    } else if (Math.abs(diffX) > 42) {
-      showLightbox(diffX > 0 ? currentPhotoIndex - 1 : currentPhotoIndex + 1);
+  textDeck.addEventListener('touchend', (e) => {
+    const diff = e.changedTouches[0].screenX - tTouchX;
+    if (Math.abs(diff) > 38) {
+      renderTextCard(diff > 0 ? cardIdx - 1 : cardIdx + 1);
     }
   }, { passive: true });
 
-  /* ---------------- 9. BLOW OUT CANDLES INTERACTION ---------------- */
-  const cakeIllustration = document.getElementById('cake-illustration');
-  const blowCandlesBtn = document.getElementById('blow-candles-btn');
-  const wishRevealed = document.getElementById('wish-revealed');
-  let candlesBlown = false;
+  // Celebrate again button
+  document.getElementById('celebrate-again-btn').addEventListener('click', () => {
+    launchConfetti(window.innerWidth * 0.35, window.innerHeight * 0.45, 75);
+    launchConfetti(window.innerWidth * 0.65, window.innerHeight * 0.45, 75);
+  });
 
-  blowCandlesBtn.addEventListener('click', () => {
-    if (!candlesBlown) {
-      candlesBlown = true;
-      cakeIllustration.classList.add('is-blown');
-      wishRevealed.classList.remove('hidden');
-      blowCandlesBtn.querySelector('span').textContent = 'Relight Candles 🕯️';
-      const rect = cakeIllustration.getBoundingClientRect();
-      launchConfetti(rect.left + rect.width / 2, rect.top + 20, 150);
-    } else {
-      candlesBlown = false;
-      cakeIllustration.classList.remove('is-blown');
-      wishRevealed.classList.add('hidden');
-      blowCandlesBtn.querySelector('span').textContent = 'Make a Wish & Blow Candles ✨';
+  // Keyboard arrows for active deck
+  document.addEventListener('keydown', (e) => {
+    if (activeStage === 2) {
+      if (e.key === 'ArrowLeft') renderPhoto(photoIdx - 1);
+      if (e.key === 'ArrowRight') renderPhoto(photoIdx + 1);
+    } else if (activeStage === 4) {
+      if (e.key === 'ArrowLeft') renderTextCard(cardIdx - 1);
+      if (e.key === 'ArrowRight') renderTextCard(cardIdx + 1);
     }
   });
 })();

@@ -2,458 +2,275 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Happy Birthday, Mangalam ♥</title>
-  <meta name="description" content="A little corner of the internet made just for Mangalam — Happy Birthday!" />
-  <meta name="theme-color" content="#0a0612" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Happy Birthday, Mangalam ♥ | 10 Dec</title>
+  <meta name="description" content="Happy Birthday Mangalam — 10 December. A baby pink interactive birthday surprise." />
+  <meta name="theme-color" content="#ffdce7" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>♥️</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎀</text></svg>" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Animated Aurora Glow Layer -->
-  <div class="aurora-bg" aria-hidden="true">
-    <span class="aurora-orb orb-1"></span>
-    <span class="aurora-orb orb-2"></span>
-    <span class="aurora-orb orb-3"></span>
+  <!-- Soft Baby Pink Aurora & Floating Petals Layer -->
+  <div class="pink-aurora" aria-hidden="true">
+    <span class="pink-blob blob-1"></span>
+    <span class="pink-blob blob-2"></span>
+    <span class="pink-blob blob-3"></span>
   </div>
-
-  <!-- Ambient Starlight, Floating Hearts & Confetti Canvases -->
-  <canvas id="starfield" aria-hidden="true"></canvas>
+  <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
-  <!-- Opening Keepsake Envelope Overlay -->
-  <div id="intro-overlay" class="intro-overlay" role="dialog" aria-modal="true" aria-label="Birthday Surprise Envelope for Mangalam">
-    <div class="intro-glow"></div>
-    <div class="envelope-card">
-      <div class="wax-seal" aria-hidden="true">♥</div>
-      <p class="intro-eyebrow">A Little Surprise Made For You</p>
-      <h1 class="intro-title">Hey <span class="name-shimmer">Mangalam</span></h1>
-      <p class="intro-sub">
-        Happy Birthday, birthday boy! I put together our favorite memories, words from my heart, and a special voice note just for you.
-      </p>
-      <button id="open-gift-btn" class="btn-primary btn-lg" type="button">
-        <span>Open Your Birthday Gift</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-          <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </button>
+  <!-- Compact Top Navigation & Stage Stepper -->
+  <header class="top-bar" id="top-bar">
+    <div class="brand-badge">
+      <span class="brand-heart">♥</span>
+      <span class="brand-text">Mangalam · 10 Dec</span>
     </div>
-  </div>
 
-  <!-- Top Mobile-Friendly Navigation -->
-  <header class="top-nav" id="top-nav">
-    <a href="#hero" class="nav-brand">Mangalam <span class="heart-accent">♥</span></a>
-    <nav class="nav-links" aria-label="Page sections">
-      <a href="#voice-note">Voice Note</a>
-      <a href="#reasons">Reasons</a>
-      <a href="#memories">Memories</a>
-      <a href="#wishes">Wish</a>
+    <nav class="stage-steps" aria-label="Birthday story chapters">
+      <button class="step-pill is-active" data-go="1" type="button" title="Cake & Candles">
+        <span>🎂</span><span class="step-label">Cake</span>
+      </button>
+      <button class="step-pill" data-go="2" type="button" title="Photos">
+        <span>📸</span><span class="step-label">Photos</span>
+      </button>
+      <button class="step-pill" data-go="3" type="button" title="Voice Note">
+        <span>🎙️</span><span class="step-label">Voice</span>
+      </button>
+      <button class="step-pill" data-go="4" type="button" title="Text Cards">
+        <span>💌</span><span class="step-label">Cards</span>
+      </button>
     </nav>
+
+    <button id="top-audio-pill" class="top-audio-pill hidden" type="button" aria-label="Toggle voice note">
+      <span class="audio-dot"></span>
+      <span id="top-audio-label">Playing</span>
+    </button>
   </header>
 
-  <main>
-    <!-- HERO SECTION -->
-    <section id="hero" class="hero-section">
-      <div class="container hero-grid">
-        <div class="hero-copy reveal">
-          <div class="badge-pill">
-            <span class="pulse-dot"></span>
-            <span>It's Finally Your Day</span>
-          </div>
-          <h1 class="hero-title">
-            Happy Birthday,<br />
-            <em class="name-shimmer">Mangalam</em>
-          </h1>
-          <p class="hero-lead">
-            You are not just one of the best things — you are <strong>the best thing</strong> that has ever, ever, ever happened to me.
-          </p>
-          <div class="hero-actions">
-            <a href="#voice-note" id="hero-play-cta" class="btn-primary">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M8 5v14l11-7z" />
-              </svg>
-              <span>Play My Voice Note</span>
-            </a>
-            <a href="#reasons" class="btn-ghost">
-              <span>Why I Love You ♥</span>
-            </a>
-          </div>
-        </div>
+  <!-- Hidden Audio Element Shared Across Stages -->
+  <audio id="birthday-audio" preload="metadata" playsinline>
+    <source src="assets/audio/voice-note.mp3" type="audio/mpeg" />
+    <source src="assets/audio/voice-note.m4a" type="audio/mp4" />
+  </audio>
 
-        <div class="hero-visual reveal" style="--delay: 0.12s;">
-          <div class="hero-frame" id="hero-frame">
-            <div class="hero-frame-glow"></div>
-            <img
-              src="assets/photos/photo-9.jpg"
-              alt="Mangalam and his girlfriend smiling under a starry car ceiling at night"
-              class="hero-img"
-            />
-            <div class="hero-caption-tag">
-              <span class="handwritten">Under a sky full of stars — and you're still my favorite view ♥</span>
-            </div>
-          </div>
-        </div>
+  <!-- Single-Screen Zero-Scroll Interactive Stage Viewport -->
+  <main class="stage-viewport" id="stage-viewport">
+
+    <!-- STAGE 0: OPENING SURPRISE CARD -->
+    <section class="stage is-active" data-stage="0" aria-label="Opening Birthday Card">
+      <div class="stage-card intro-card">
+        <div class="wax-heart" aria-hidden="true">♥</div>
+        <span class="date-chip">10 December · Happy Birthday</span>
+        <h1 class="hero-title">
+          Happy Birthday,<br />
+          <span class="pink-shimmer">Mangalam</span>
+        </h1>
+        <p class="stage-desc">
+          You are the best thing that has ever, ever, ever happened to me. Tap below to unwrap your little birthday journey.
+        </p>
+        <button id="start-journey-btn" class="btn-pink btn-full" type="button">
+          <span>Open Your Surprise ♥</span>
+        </button>
       </div>
-
-      <a href="#voice-note" class="scroll-cue" aria-label="Scroll down to voice note">
-        <span>Scroll</span>
-        <span class="scroll-line"></span>
-      </a>
     </section>
 
-    <!-- VOICE NOTE SECTION -->
-    <section id="voice-note" class="section voice-section">
-      <div class="container">
-        <div class="section-header reveal">
-          <p class="section-eyebrow">Press Play</p>
-          <h2 class="section-title">A Voice Note For You, Mangalam</h2>
-          <p class="section-subtitle">
-            "I love how effortlessly even your voice can make my day" — so today, here's mine for yours.
-          </p>
+    <!-- STAGE 1: CAKE & CANDLES -->
+    <section class="stage" data-stage="1" aria-label="Birthday Cake and Candles">
+      <div class="stage-card cake-stage-card">
+        <span class="date-chip">Step 1 · 10 December</span>
+        <h2 class="stage-title">Make a Wish, Mangalam</h2>
+        <p class="stage-sub" id="cake-hint">Close your eyes, make a birthday wish, and blow out the candles.</p>
+
+        <div class="cake-box" id="cake-box" aria-hidden="true">
+          <div class="candles-row">
+            <div class="candle">
+              <div class="flame"></div>
+              <div class="smoke"></div>
+              <div class="wick"></div>
+              <div class="wax"></div>
+            </div>
+            <div class="candle">
+              <div class="flame"></div>
+              <div class="smoke"></div>
+              <div class="wick"></div>
+              <div class="wax"></div>
+            </div>
+            <div class="candle">
+              <div class="flame"></div>
+              <div class="smoke"></div>
+              <div class="wick"></div>
+              <div class="wax"></div>
+            </div>
+          </div>
+          <div class="cake-icing">
+            <span class="drip d1"></span>
+            <span class="drip d2"></span>
+            <span class="drip d3"></span>
+            <span class="drip d4"></span>
+          </div>
+          <div class="cake-sponge">
+            <span class="sprinkle s1"></span>
+            <span class="sprinkle s2"></span>
+            <span class="sprinkle s3"></span>
+            <span class="sprinkle s4"></span>
+            <span class="sprinkle s5"></span>
+          </div>
+          <div class="cake-plate"></div>
         </div>
 
-        <div class="voice-player-card reveal">
-          <div class="voice-player-top">
+        <p id="cake-wish-msg" class="wish-toast hidden">
+          Happy Birthday, Mangalam! May every wish you made come true ♥️🫂
+        </p>
+
+        <div class="stage-actions">
+          <button id="blow-btn" class="btn-pink btn-full" type="button">
+            <span>Blow Out Candles ✨</span>
+          </button>
+          <button id="to-photos-btn" class="btn-soft btn-full hidden" type="button">
+            <span>Next: Our Memories 📸 →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: IMAGES STORY DECK (ALL 9 PHOTOS, NO SCROLL) -->
+    <section class="stage" data-stage="2" aria-label="Our Favorite Memories">
+      <div class="stage-card gallery-stage-card">
+        <div class="gallery-header">
+          <div>
+            <span class="date-chip">Step 2 · Our Memories</span>
+            <h2 class="stage-title-sm">Us Together ♥</h2>
+          </div>
+          <span id="photo-counter" class="counter-pill">1 / 9</span>
+        </div>
+
+        <div class="photo-deck" id="photo-deck">
+          <button id="photo-prev" class="deck-arrow deck-prev" type="button" aria-label="Previous photo">‹</button>
+          <div class="polaroid-frame" id="polaroid-frame">
+            <img id="deck-img" src="assets/photos/photo-1.jpg" alt="Memory 1" />
+            <p id="deck-caption" class="deck-caption handwritten"></p>
+          </div>
+          <button id="photo-next" class="deck-arrow deck-next" type="button" aria-label="Next photo">›</button>
+        </div>
+
+        <div id="photo-dots" class="dots-row" aria-hidden="true"></div>
+
+        <div class="stage-actions row-actions">
+          <button class="btn-outline" data-go="1" type="button">← Cake</button>
+          <button class="btn-pink" data-go="3" type="button">Next: Voice Note 🎙️ →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: VOICE NOTE -->
+    <section class="stage" data-stage="3" aria-label="Voice Note For Mangalam">
+      <div class="stage-card voice-stage-card">
+        <span class="date-chip">Step 3 · Press Play</span>
+        <h2 class="stage-title">A Voice Note For You</h2>
+        <p class="stage-sub">"I love how effortlessly even your voice can make my day" — here's mine for your 10th Dec ♥</p>
+
+        <div class="voice-box" id="voice-box">
+          <div class="voice-top">
             <div class="voice-avatar-wrap">
               <img src="assets/photos/photo-4.jpg" alt="Memory thumbnail" class="voice-avatar" />
-              <span class="playing-ring" aria-hidden="true"></span>
+              <span class="pulse-ring" aria-hidden="true"></span>
             </div>
-            <div class="voice-meta">
-              <span class="voice-tag">Recorded at 8:03 PM · Just For You</span>
-              <h3 class="voice-title">Hey Birthday Boy ♥</h3>
-              <p class="voice-duration-hint">1 min 37 sec · Turn your volume up</p>
+            <div class="voice-info">
+              <span class="voice-badge">10 December Special</span>
+              <h3 class="voice-name">For Mangalam ♥</h3>
+              <span class="voice-len">1 min 37 sec</span>
             </div>
           </div>
 
-          <!-- Hidden Native Audio Element -->
-          <audio id="birthday-audio" preload="metadata" playsinline>
-            <source src="assets/audio/voice-note.mp3" type="audio/mpeg" />
-            <source src="assets/audio/voice-note.m4a" type="audio/mp4" />
-            Your browser does not support audio playback.
-          </audio>
-
-          <div class="player-controls-row">
-            <button id="play-pause-btn" class="play-circle-btn" type="button" aria-label="Play voice note">
-              <svg class="icon-play" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <div class="player-row">
+            <button id="play-btn" class="play-btn" type="button" aria-label="Play voice note">
+              <svg class="icon-play" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M8 5v14l11-7z" />
               </svg>
-              <svg class="icon-pause hidden" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <svg class="icon-pause hidden" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
               </svg>
             </button>
 
-            <div class="waveform-area">
-              <div id="waveform-bars" class="waveform-bars" role="presentation"></div>
-              <div class="seek-track-wrap">
+            <div class="wave-wrap">
+              <div id="waveform-bars" class="waveform-bars"></div>
+              <div class="seek-bar">
                 <div id="seek-fill" class="seek-fill"></div>
-                <input
-                  id="audio-seek"
-                  class="audio-seek"
-                  type="range"
-                  min="0"
-                  max="100"
-                  value="0"
-                  step="0.1"
-                  aria-label="Seek voice note"
-                />
+                <input id="audio-seek" class="audio-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek voice note" />
               </div>
-              <div class="time-row">
+              <div class="time-labels">
                 <span id="current-time">0:00</span>
                 <span id="total-time">1:37</span>
               </div>
             </div>
           </div>
 
-          <div class="voice-notes-toggle-wrap">
-            <button id="toggle-highlights-btn" class="btn-text" type="button" aria-expanded="false">
-              <span>Read the sweet highlights from this voice note</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </button>
-
-            <div id="voice-highlights" class="voice-highlights hidden">
-              <p>
-                "Hey birthday boy! So finally it's your birthday… I am genuinely very happy to have you in my life.
-                You are not just one of the best — you are <strong>the best thing</strong> that has ever, ever, ever happened to me, and I love you so much."
-              </p>
-              <p>
-                "I hope this year gives you millions of reasons to smile — and one of them should always be me.
-                I wish every single thing you have been working on works out beautifully for you."
-              </p>
-              <p>
-                "I wish I could be there right now to celebrate with you, hug you, annoy you a little ('pareshan bhi kar paati'), and surprise you.
-                Until then, sending you lots of love, lots of kisses, aur bahut bahut bahut saara pyaar. I love you! ♥️"
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- REASONS I LOVE YOU SECTION -->
-    <section id="reasons" class="section reasons-section">
-      <div class="container">
-        <div class="section-header reveal">
-          <p class="section-eyebrow">From My Heart</p>
-          <h2 class="section-title">Why I Love You, Mangalam</h2>
-          <p class="section-subtitle">
-            Every little thing about you makes life softer, warmer, and brighter.
-          </p>
-        </div>
-
-        <div class="reasons-grid">
-          <article class="reason-card reveal" style="--delay: 0.05s;">
-            <span class="reason-num">01</span>
-            <div class="reason-icon">✨</div>
-            <p class="reason-text">
-              I love you simply because you're you, and I wouldn't want you to be anyone else.
-            </p>
-          </article>
-
-          <article class="reason-card reveal" style="--delay: 0.12s;">
-            <span class="reason-num">02</span>
-            <div class="reason-icon">♥️</div>
-            <p class="reason-text">
-              I love your protective side, and I love how deeply you care.
-            </p>
-          </article>
-
-          <article class="reason-card reveal" style="--delay: 0.19s;">
-            <span class="reason-num">03</span>
-            <div class="reason-icon">🎙️</div>
-            <p class="reason-text">
-              I love how effortlessly even your voice can make my entire day.
-            </p>
-          </article>
-
-          <article class="reason-card reveal" style="--delay: 0.26s;">
-            <span class="reason-num">04</span>
-            <div class="reason-icon">🫂</div>
-            <p class="reason-text">
-              I love you for all the things you areeeeee — today, tomorrow, and always.
-            </p>
-          </article>
-        </div>
-
-        <!-- Interactive Love Note Generator -->
-        <div class="note-jar-card reveal">
-          <div class="note-jar-content">
-            <span class="note-jar-label">Little Reminders For Mangalam</span>
-            <p id="love-note-display" class="love-note-quote">
-              "You are the best thing that has ever happened to me."
-            </p>
-          </div>
-          <button id="next-note-btn" class="btn-secondary" type="button">
-            <span>Pull Another Note ♥</span>
+          <button id="open-highlights-btn" class="btn-text-pink" type="button">
+            Read voice note highlights 💌
           </button>
         </div>
-      </div>
-    </section>
 
-    <!-- MEMORIES GALLERY SECTION -->
-    <section id="memories" class="section memories-section">
-      <div class="container">
-        <div class="section-header reveal">
-          <p class="section-eyebrow">Captured Together</p>
-          <h2 class="section-title">Our Favorite Moments</h2>
-          <p class="section-subtitle">
-            Tap any photo to open it full screen &amp; swipe through our memories.
-          </p>
-        </div>
-
-        <div class="gallery-grid" id="gallery-grid">
-          <figure class="photo-card reveal" data-index="0">
-            <div class="photo-wrap">
-              <img src="assets/photos/photo-1.jpg" alt="Riding together in helmets under blue skies" loading="lazy" />
-            </div>
-            <figcaption class="photo-caption">
-              <span class="handwritten">Riding into every adventure with you</span>
-            </figcaption>
-          </figure>
-
-          <figure class="photo-card reveal" data-index="1">
-            <div class="photo-wrap">
-              <img src="assets/photos/photo-2.jpg" alt="Cozy in the snowy mountains together" loading="lazy" />
-            </div>
-            <figcaption class="photo-caption">
-              <span class="handwritten">My warmest place, even in the mountains</span>
-            </figcaption>
-          </figure>
-
-          <figure class="photo-card reveal" data-index="2">
-            <div class="photo-wrap">
-              <img src="assets/photos/photo-3.jpg" alt="Goofy sofa selfie with peace sign" loading="lazy" />
-            </div>
-            <figcaption class="photo-caption">
-              <span class="handwritten">Just being goofy together is my favorite thing</span>
-            </figcaption>
-          </figure>
-
-          <figure class="photo-card reveal" data-index="3">
-            <div class="photo-wrap">
-              <img src="assets/photos/photo-4.jpg" alt="Smiling together in a pink arched room" loading="lazy" />
-            </div>
-            <figcaption class="photo-caption">
-              <span class="handwritten">Looking at you like you're my whole world</span>
-            </figcaption>
-          </figure>
-
-          <figure class="photo-card reveal" data-index="4">
-            <div class="photo-wrap">
-              <img src="assets/photos/photo-5.jpg" alt="Festive ceremony in sage green outfits with hands making a heart" loading="lazy" />
-            </div>
-            <figcaption class="photo-caption">
-              <span class="handwritten">Traditions, blessings &amp; your hands making a heart</span>
-            </figcaption>
-          </figure>
-
-          <figure class="photo-card reveal" data-index="5">
-            <div class="photo-wrap">
-              <img src="assets/photos/photo-6.jpg" alt="Night drive in an orange convertible" loading="lazy" />
-            </div>
-            <figcaption class="photo-caption">
-              <span class="handwritten">Night drives &amp; endless main-character energy</span>
-            </figcaption>
-          </figure>
-
-          <figure class="photo-card reveal" data-index="6">
-            <div class="photo-wrap">
-              <img src="assets/photos/photo-7.jpg" alt="Dressed up on the balcony smiling at each other" loading="lazy" />
-            </div>
-            <figcaption class="photo-caption">
-              <span class="handwritten">Always looking up to you — literally &amp; always</span>
-            </figcaption>
-          </figure>
-
-          <figure class="photo-card reveal" data-index="7">
-            <div class="photo-wrap">
-              <img src="assets/photos/photo-8.jpg" alt="Candid night walk selfie with his arm around her" loading="lazy" />
-            </div>
-            <figcaption class="photo-caption">
-              <span class="handwritten">Your protective arm around me = home</span>
-            </figcaption>
-          </figure>
-
-          <figure class="photo-card reveal" data-index="8">
-            <div class="photo-wrap">
-              <img src="assets/photos/photo-9.jpg" alt="Smiling under a starry car ceiling" loading="lazy" />
-            </div>
-            <figcaption class="photo-caption">
-              <span class="handwritten">My favorite smile under the stars</span>
-            </figcaption>
-          </figure>
+        <div class="stage-actions row-actions">
+          <button class="btn-outline" data-go="2" type="button">← Photos</button>
+          <button class="btn-pink" data-go="4" type="button">Next: Love Cards 💌 →</button>
         </div>
       </div>
     </section>
 
-    <!-- BIRTHDAY LETTER & INTERACTIVE CAKE SECTION -->
-    <section id="wishes" class="section wish-section">
-      <div class="container wish-grid">
-        <article class="letter-card reveal">
-          <p class="letter-date">December 9 · Happy Birthday Mangalam</p>
-          <h2 class="letter-heading">My Birthday Wish For You</h2>
-          <div class="letter-body">
-            <p>Dear Mangalam,</p>
-            <p>
-              I'm never the best at fitting everything I feel into just a few words, because when it comes to you, there's just so much I could say.
-            </p>
-            <p>
-              Thank you for being my safe space, my favorite laugh, my protective shelter, and the person whose voice alone can turn my entire day around. I hope this new year of your life brings you a million reasons to smile — and I promise I'll always try to be one of them.
-            </p>
-            <p>
-              I hope every single dream and goal you've been quietly working so hard on falls into place for you. And even if I can't be right there to hug you, surprise you, and tease you in person this second, please feel all my love wrapped around you today.
-            </p>
-            <p class="letter-sign">
-              Sending you all my hugs, kisses,<br />
-              aur bahut bahut bahut saara pyaar,<br />
-              <span class="handwritten sign-name">Always Yours ♥🫂</span>
-            </p>
+    <!-- STAGE 4: TEXT CARDS (REASONS + BIRTHDAY WISHES, NO SCROLL) -->
+    <section class="stage" data-stage="4" aria-label="Love Text Cards For Mangalam">
+      <div class="stage-card cards-stage-card">
+        <div class="gallery-header">
+          <div>
+            <span class="date-chip">Step 4 · 10 Dec Words</span>
+            <h2 class="stage-title-sm">Cards From My Heart</h2>
           </div>
-        </article>
+          <span id="text-counter" class="counter-pill">1 / 6</span>
+        </div>
 
-        <div class="cake-card reveal">
-          <p class="section-eyebrow">Make A Wish</p>
-          <h3 class="cake-title">Blow Out Your Candles</h3>
-          <p class="cake-sub">Close your eyes, Mangalam — make a birthday wish and tap below.</p>
-
-          <div class="cake-illustration" id="cake-illustration" aria-hidden="true">
-            <div class="candles-row">
-              <div class="candle">
-                <div class="flame" data-flame></div>
-                <div class="smoke" data-smoke></div>
-                <div class="wick"></div>
-                <div class="wax"></div>
-              </div>
-              <div class="candle">
-                <div class="flame" data-flame></div>
-                <div class="smoke" data-smoke></div>
-                <div class="wick"></div>
-                <div class="wax"></div>
-              </div>
-              <div class="candle">
-                <div class="flame" data-flame></div>
-                <div class="smoke" data-smoke></div>
-                <div class="wick"></div>
-                <div class="wax"></div>
-              </div>
-            </div>
-            <div class="cake-top-icing"></div>
-            <div class="cake-body"></div>
-            <div class="cake-plate"></div>
+        <div class="text-deck" id="text-deck">
+          <div class="love-card-panel" id="love-card-panel">
+            <div class="love-card-emoji" id="card-emoji">✨</div>
+            <p class="love-card-label" id="card-label">Reason #1</p>
+            <p class="love-card-body" id="card-body"></p>
+            <span class="love-card-sign handwritten" id="card-sign"></span>
           </div>
+        </div>
 
-          <button id="blow-candles-btn" class="btn-primary" type="button">
-            <span>Make a Wish &amp; Blow Candles ✨</span>
-          </button>
+        <div class="card-nav-row">
+          <button id="card-prev" class="btn-circle-soft" type="button" aria-label="Previous card">‹</button>
+          <div id="text-dots" class="dots-row" aria-hidden="true"></div>
+          <button id="card-next" class="btn-circle-soft" type="button" aria-label="Next card">›</button>
+        </div>
 
-          <p id="wish-revealed" class="wish-revealed hidden">
-            Happy Birthday, Mangalam! Whatever you just wished for — I hope every single piece of it comes true for you. ♥️🫂
-          </p>
+        <div class="stage-actions row-actions">
+          <button class="btn-outline" data-go="3" type="button">← Voice</button>
+          <button id="celebrate-again-btn" class="btn-pink" type="button">Celebrate Again 🎉</button>
         </div>
       </div>
     </section>
+
   </main>
 
-  <footer class="site-footer">
-    <p>Made with all my heart for Mangalam's Birthday ♥</p>
-  </footer>
-
-  <!-- Floating Mini Voice Note Pill -->
-  <div id="mini-player" class="mini-player hidden" aria-live="polite">
-    <button id="mini-play-btn" class="mini-play-btn" type="button" aria-label="Toggle voice note">
-      <svg class="mini-icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M8 5v14l11-7z" />
-      </svg>
-      <svg class="mini-icon-pause hidden" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
-      </svg>
-    </button>
-    <div class="mini-info">
-      <span class="mini-label">For Mangalam · Voice Note</span>
-      <span id="mini-time" class="mini-time">0:00 / 1:37</span>
-    </div>
-  </div>
-
-  <!-- Photo Lightbox Modal -->
-  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Photo viewer">
-    <button id="lightbox-close" class="lightbox-btn lightbox-close" type="button" aria-label="Close photo">✕</button>
-    <div class="lightbox-stage">
-      <img id="lightbox-img" src="" alt="" />
-      <p id="lightbox-caption" class="lightbox-caption handwritten"></p>
-      <div class="lightbox-controls-bar">
-        <button id="lightbox-prev" class="lightbox-btn lightbox-prev" type="button" aria-label="Previous photo">‹</button>
-        <span id="lightbox-counter" class="lightbox-counter"></span>
-        <button id="lightbox-next" class="lightbox-btn lightbox-next" type="button" aria-label="Next photo">›</button>
+  <!-- Compact Highlights Popup (Prevents Page Scrolling) -->
+  <div id="highlights-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Voice Note Highlights">
+    <div class="modal-box">
+      <button id="close-highlights-btn" class="modal-close" type="button" aria-label="Close highlights">✕</button>
+      <span class="date-chip">10 December · Voice Note</span>
+      <h3 class="modal-title">What I Said For You ♥</h3>
+      <div class="modal-text">
+        <p>"Finally it's your birthday… I am genuinely very happy to have you in my life. You are not just one of the best — you are <strong>the best thing</strong> that has ever, ever, ever happened to me, and I love you so much."</p>
+        <p>"I hope this year gives you millions of reasons to smile — and one of them will always be me. I wish every single thing you've been working on works out beautifully for you."</p>
+        <p>"I wish I could be there right now to celebrate with you, hug you, annoy you a little ('pareshan bhi kar paati'), and surprise you. Sending you lots of love, lots of kisses, aur bahut bahut bahut saara pyaar. I love you Mangalam! ♥️"</p>
       </div>
     </div>
   </div>
