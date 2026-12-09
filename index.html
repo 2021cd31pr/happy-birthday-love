@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday, My Love ♥</title>
-  <meta name="description" content="A little corner of the internet made just for you — Happy Birthday!" />
-  <meta name="theme-color" content="#0b090c" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy Birthday, Mangalam ♥</title>
+  <meta name="description" content="A little corner of the internet made just for Mangalam — Happy Birthday!" />
+  <meta name="theme-color" content="#0a0612" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
@@ -19,32 +19,39 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Ambient Starlight & Confetti Canvases -->
+  <!-- Animated Aurora Glow Layer -->
+  <div class="aurora-bg" aria-hidden="true">
+    <span class="aurora-orb orb-1"></span>
+    <span class="aurora-orb orb-2"></span>
+    <span class="aurora-orb orb-3"></span>
+  </div>
+
+  <!-- Ambient Starlight, Floating Hearts & Confetti Canvases -->
   <canvas id="starfield" aria-hidden="true"></canvas>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
   <!-- Opening Keepsake Envelope Overlay -->
-  <div id="intro-overlay" class="intro-overlay" role="dialog" aria-modal="true" aria-label="Birthday Surprise Envelope">
+  <div id="intro-overlay" class="intro-overlay" role="dialog" aria-modal="true" aria-label="Birthday Surprise Envelope for Mangalam">
     <div class="intro-glow"></div>
     <div class="envelope-card">
       <div class="wax-seal" aria-hidden="true">♥</div>
-      <p class="intro-eyebrow">A Little Surprise For You</p>
-      <h1 class="intro-title">Hey Birthday Boy</h1>
+      <p class="intro-eyebrow">A Little Surprise Made For You</p>
+      <h1 class="intro-title">Hey <span class="name-shimmer">Mangalam</span></h1>
       <p class="intro-sub">
-        I put together a few of my favorite pieces of us — photos, words, and a voice note straight from my heart.
+        Happy Birthday, birthday boy! I put together our favorite memories, words from my heart, and a special voice note just for you.
       </p>
       <button id="open-gift-btn" class="btn-primary btn-lg" type="button">
         <span>Open Your Birthday Gift</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
           <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </button>
     </div>
   </div>
 
-  <!-- Top Minimal Navigation -->
+  <!-- Top Mobile-Friendly Navigation -->
   <header class="top-nav" id="top-nav">
-    <a href="#hero" class="nav-brand">For You <span class="heart-accent">♥</span></a>
+    <a href="#hero" class="nav-brand">Mangalam <span class="heart-accent">♥</span></a>
     <nav class="nav-links" aria-label="Page sections">
       <a href="#voice-note">Voice Note</a>
       <a href="#reasons">Reasons</a>
@@ -64,7 +71,7 @@
           </div>
           <h1 class="hero-title">
             Happy Birthday,<br />
-            <em>My Favorite Person</em>
+            <em class="name-shimmer">Mangalam</em>
           </h1>
           <p class="hero-lead">
             You are not just one of the best things — you are <strong>the best thing</strong> that has ever, ever, ever happened to me.
@@ -77,17 +84,17 @@
               <span>Play My Voice Note</span>
             </a>
             <a href="#reasons" class="btn-ghost">
-              <span>Why I Love You</span>
+              <span>Why I Love You ♥</span>
             </a>
           </div>
         </div>
 
-        <div class="hero-visual reveal">
-          <div class="hero-frame">
+        <div class="hero-visual reveal" style="--delay: 0.12s;">
+          <div class="hero-frame" id="hero-frame">
             <div class="hero-frame-glow"></div>
             <img
               src="assets/photos/photo-9.jpg"
-              alt="Smiling together under a starry car ceiling at night"
+              alt="Mangalam and his girlfriend smiling under a starry car ceiling at night"
               class="hero-img"
             />
             <div class="hero-caption-tag">
@@ -108,9 +115,9 @@
       <div class="container">
         <div class="section-header reveal">
           <p class="section-eyebrow">Press Play</p>
-          <h2 class="section-title">A Voice Note Just For You</h2>
+          <h2 class="section-title">A Voice Note For You, Mangalam</h2>
           <p class="section-subtitle">
-            "I love how effortlessly even your voice can make my day" — so today, I recorded mine for yours.
+            "I love how effortlessly even your voice can make my day" — so today, here's mine for yours.
           </p>
         </div>
 
@@ -121,14 +128,14 @@
               <span class="playing-ring" aria-hidden="true"></span>
             </div>
             <div class="voice-meta">
-              <span class="voice-tag">Recorded at 8:03 PM · For Your Birthday</span>
+              <span class="voice-tag">Recorded at 8:03 PM · Just For You</span>
               <h3 class="voice-title">Hey Birthday Boy ♥</h3>
               <p class="voice-duration-hint">1 min 37 sec · Turn your volume up</p>
             </div>
           </div>
 
           <!-- Hidden Native Audio Element -->
-          <audio id="birthday-audio" preload="metadata">
+          <audio id="birthday-audio" preload="metadata" playsinline>
             <source src="assets/audio/voice-note.mp3" type="audio/mpeg" />
             <source src="assets/audio/voice-note.m4a" type="audio/mp4" />
             Your browser does not support audio playback.
@@ -145,17 +152,20 @@
             </button>
 
             <div class="waveform-area">
-              <div id="waveform-bars" class="waveform-bars" aria-hidden="true"></div>
-              <input
-                id="audio-seek"
-                class="audio-seek"
-                type="range"
-                min="0"
-                max="100"
-                value="0"
-                step="0.1"
-                aria-label="Seek voice note"
-              />
+              <div id="waveform-bars" class="waveform-bars" role="presentation"></div>
+              <div class="seek-track-wrap">
+                <div id="seek-fill" class="seek-fill"></div>
+                <input
+                  id="audio-seek"
+                  class="audio-seek"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="0"
+                  step="0.1"
+                  aria-label="Seek voice note"
+                />
+              </div>
               <div class="time-row">
                 <span id="current-time">0:00</span>
                 <span id="total-time">1:37</span>
@@ -195,14 +205,14 @@
       <div class="container">
         <div class="section-header reveal">
           <p class="section-eyebrow">From My Heart</p>
-          <h2 class="section-title">Reasons I Love You</h2>
+          <h2 class="section-title">Why I Love You, Mangalam</h2>
           <p class="section-subtitle">
             Every little thing about you makes life softer, warmer, and brighter.
           </p>
         </div>
 
         <div class="reasons-grid">
-          <article class="reason-card reveal">
+          <article class="reason-card reveal" style="--delay: 0.05s;">
             <span class="reason-num">01</span>
             <div class="reason-icon">✨</div>
             <p class="reason-text">
@@ -210,7 +220,7 @@
             </p>
           </article>
 
-          <article class="reason-card reveal">
+          <article class="reason-card reveal" style="--delay: 0.12s;">
             <span class="reason-num">02</span>
             <div class="reason-icon">♥️</div>
             <p class="reason-text">
@@ -218,7 +228,7 @@
             </p>
           </article>
 
-          <article class="reason-card reveal">
+          <article class="reason-card reveal" style="--delay: 0.19s;">
             <span class="reason-num">03</span>
             <div class="reason-icon">🎙️</div>
             <p class="reason-text">
@@ -226,7 +236,7 @@
             </p>
           </article>
 
-          <article class="reason-card reveal">
+          <article class="reason-card reveal" style="--delay: 0.26s;">
             <span class="reason-num">04</span>
             <div class="reason-icon">🫂</div>
             <p class="reason-text">
@@ -238,7 +248,7 @@
         <!-- Interactive Love Note Generator -->
         <div class="note-jar-card reveal">
           <div class="note-jar-content">
-            <span class="note-jar-label">Little Reminders Jar</span>
+            <span class="note-jar-label">Little Reminders For Mangalam</span>
             <p id="love-note-display" class="love-note-quote">
               "You are the best thing that has ever happened to me."
             </p>
@@ -257,7 +267,7 @@
           <p class="section-eyebrow">Captured Together</p>
           <h2 class="section-title">Our Favorite Moments</h2>
           <p class="section-subtitle">
-            Tap any photo to open it full screen and relive the memory.
+            Tap any photo to open it full screen &amp; swipe through our memories.
           </p>
         </div>
 
@@ -350,10 +360,10 @@
     <section id="wishes" class="section wish-section">
       <div class="container wish-grid">
         <article class="letter-card reveal">
-          <p class="letter-date">December 9 · Happy Birthday</p>
+          <p class="letter-date">December 9 · Happy Birthday Mangalam</p>
           <h2 class="letter-heading">My Birthday Wish For You</h2>
           <div class="letter-body">
-            <p>Dear Birthday Boy,</p>
+            <p>Dear Mangalam,</p>
             <p>
               I'm never the best at fitting everything I feel into just a few words, because when it comes to you, there's just so much I could say.
             </p>
@@ -374,7 +384,7 @@
         <div class="cake-card reveal">
           <p class="section-eyebrow">Make A Wish</p>
           <h3 class="cake-title">Blow Out Your Candles</h3>
-          <p class="cake-sub">Close your eyes, make a birthday wish, and tap the button below.</p>
+          <p class="cake-sub">Close your eyes, Mangalam — make a birthday wish and tap below.</p>
 
           <div class="cake-illustration" id="cake-illustration" aria-hidden="true">
             <div class="candles-row">
@@ -407,7 +417,7 @@
           </button>
 
           <p id="wish-revealed" class="wish-revealed hidden">
-            Whatever you just wished for — I hope every single piece of it comes true for you. Happy Birthday, my love! ♥️🫂
+            Happy Birthday, Mangalam! Whatever you just wished for — I hope every single piece of it comes true for you. ♥️🫂
           </p>
         </div>
       </div>
@@ -415,10 +425,10 @@
   </main>
 
   <footer class="site-footer">
-    <p>Made with all my heart for your birthday ♥</p>
+    <p>Made with all my heart for Mangalam's Birthday ♥</p>
   </footer>
 
-  <!-- Floating Mini Voice Note Pill (appears when scrolling while playing or paused mid-track) -->
+  <!-- Floating Mini Voice Note Pill -->
   <div id="mini-player" class="mini-player hidden" aria-live="polite">
     <button id="mini-play-btn" class="mini-play-btn" type="button" aria-label="Toggle voice note">
       <svg class="mini-icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
@@ -429,7 +439,7 @@
       </svg>
     </button>
     <div class="mini-info">
-      <span class="mini-label">Birthday Voice Note</span>
+      <span class="mini-label">For Mangalam · Voice Note</span>
       <span id="mini-time" class="mini-time">0:00 / 1:37</span>
     </div>
   </div>
@@ -437,13 +447,15 @@
   <!-- Photo Lightbox Modal -->
   <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Photo viewer">
     <button id="lightbox-close" class="lightbox-btn lightbox-close" type="button" aria-label="Close photo">✕</button>
-    <button id="lightbox-prev" class="lightbox-btn lightbox-prev" type="button" aria-label="Previous photo">‹</button>
     <div class="lightbox-stage">
       <img id="lightbox-img" src="" alt="" />
       <p id="lightbox-caption" class="lightbox-caption handwritten"></p>
-      <span id="lightbox-counter" class="lightbox-counter"></span>
+      <div class="lightbox-controls-bar">
+        <button id="lightbox-prev" class="lightbox-btn lightbox-prev" type="button" aria-label="Previous photo">‹</button>
+        <span id="lightbox-counter" class="lightbox-counter"></span>
+        <button id="lightbox-next" class="lightbox-btn lightbox-next" type="button" aria-label="Next photo">›</button>
+      </div>
     </div>
-    <button id="lightbox-next" class="lightbox-btn lightbox-next" type="button" aria-label="Next photo">›</button>
   </div>
 
   <script src="script.js"></script>

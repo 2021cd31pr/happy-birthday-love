@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  /* ---------------- 1. STARFIELD BACKGROUND ---------------- */
+  /* ---------------- 1. STARFIELD & SPARKLES BACKGROUND ---------------- */
   const starCanvas = document.getElementById('starfield');
   const starCtx = starCanvas.getContext('2d');
   let stars = [];
@@ -9,22 +9,28 @@
   function resizeStarfield() {
     starCanvas.width = window.innerWidth;
     starCanvas.height = window.innerHeight;
-    const count = Math.min(110, Math.floor((window.innerWidth * window.innerHeight) / 14000));
+    const count = Math.min(120, Math.floor((window.innerWidth * window.innerHeight) / 13000));
     stars = Array.from({ length: count }, () => ({
       x: Math.random() * starCanvas.width,
       y: Math.random() * starCanvas.height,
-      r: Math.random() * 1.45 + 0.35,
-      alpha: Math.random() * 0.65 + 0.15,
-      speed: Math.random() * 0.015 + 0.004,
+      r: Math.random() * 1.6 + 0.35,
+      alpha: Math.random() * 0.7 + 0.2,
+      speed: Math.random() * 0.015 + 0.005,
       phase: Math.random() * Math.PI * 2,
-      tint: Math.random() > 0.72 ? '232, 153, 141' : '243, 213, 181',
+      driftY: Math.random() * 0.14 + 0.03,
+      tint: Math.random() > 0.65 ? '255, 107, 152' : Math.random() > 0.4 ? '255, 158, 125' : '255, 227, 194',
     }));
   }
 
   function animateStars(time) {
     starCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
     for (const s of stars) {
-      const twinkle = 0.45 + 0.55 * Math.sin(time * 0.0012 * (s.speed * 100) + s.phase);
+      s.y -= s.driftY;
+      if (s.y < -4) {
+        s.y = starCanvas.height + 4;
+        s.x = Math.random() * starCanvas.width;
+      }
+      const twinkle = 0.4 + 0.6 * Math.sin(time * 0.0014 * (s.speed * 100) + s.phase);
       starCtx.beginPath();
       starCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
       starCtx.fillStyle = `rgba(${s.tint}, ${(s.alpha * twinkle).toFixed(3)})`;
@@ -50,23 +56,23 @@
   resizeConfetti();
   window.addEventListener('resize', resizeConfetti);
 
-  function launchConfetti(originX = window.innerWidth / 2, originY = window.innerHeight * 0.45, amount = 110) {
-    const palette = ['#f3d5b5', '#e8998d', '#ffbd59', '#fff4ea', '#e2556b'];
+  function launchConfetti(originX = window.innerWidth / 2, originY = window.innerHeight * 0.45, amount = 115) {
+    const palette = ['#ffe3c2', '#ff6b98', '#ff9e7d', '#ffcc4d', '#fff4ea', '#e83e74'];
     for (let i = 0; i < amount; i++) {
       const angle = Math.random() * Math.PI * 2;
-      const velocity = Math.random() * 9 + 3;
+      const velocity = Math.random() * 9.5 + 3.2;
       confettiPieces.push({
         x: originX,
         y: originY,
         vx: Math.cos(angle) * velocity,
-        vy: Math.sin(angle) * velocity - 4,
+        vy: Math.sin(angle) * velocity - 4.5,
         w: Math.random() * 8 + 4,
         h: Math.random() * 5 + 3,
         color: palette[Math.floor(Math.random() * palette.length)],
         rotation: Math.random() * 360,
-        vr: (Math.random() - 0.5) * 10,
+        vr: (Math.random() - 0.5) * 11,
         life: 1,
-        decay: Math.random() * 0.009 + 0.006,
+        decay: Math.random() * 0.0085 + 0.0055,
       });
     }
     if (!confettiRunning) {
@@ -103,19 +109,35 @@
     }
   }
 
-  /* ---------------- 3. OPENING ENVELOPE CURTAIN ---------------- */
+  /* ---------------- 3. FLOATING HEART BURST ON INTERACTION ---------------- */
+  function spawnFloatingHearts(x, y, count = 4) {
+    const glyphs = ['♥', '♥️', '✨', '🫂'];
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement('span');
+      el.className = 'floating-heart';
+      el.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+      el.style.left = `${x + (Math.random() - 0.5) * 44}px`;
+      el.style.top = `${y + (Math.random() - 0.5) * 20}px`;
+      el.style.animationDelay = `${i * 0.06}s`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1250);
+    }
+  }
+
+  /* ---------------- 4. OPENING ENVELOPE CURTAIN ---------------- */
   const introOverlay = document.getElementById('intro-overlay');
   const openGiftBtn = document.getElementById('open-gift-btn');
 
   openGiftBtn.addEventListener('click', () => {
     introOverlay.classList.add('is-opened');
-    launchConfetti(window.innerWidth / 2, window.innerHeight * 0.48, 120);
+    launchConfetti(window.innerWidth * 0.35, window.innerHeight * 0.45, 70);
+    launchConfetti(window.innerWidth * 0.65, window.innerHeight * 0.45, 70);
     setTimeout(() => {
       introOverlay.setAttribute('aria-hidden', 'true');
     }, 850);
   });
 
-  /* ---------------- 4. SCROLL REVEAL ---------------- */
+  /* ---------------- 5. SCROLL REVEAL ---------------- */
   const revealItems = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver(
     (entries) => {
@@ -126,38 +148,37 @@
         }
       });
     },
-    { threshold: 0.14 }
+    { threshold: 0.12 }
   );
   revealItems.forEach((el) => observer.observe(el));
 
-  /* ---------------- 5. VOICE NOTE PLAYER ---------------- */
+  /* ---------------- 6. VOICE NOTE PLAYER + LIVE WAVEFORM ---------------- */
   const audio = document.getElementById('birthday-audio');
   const playerCard = document.querySelector('.voice-player-card');
   const playPauseBtn = document.getElementById('play-pause-btn');
   const iconPlay = playPauseBtn.querySelector('.icon-play');
   const iconPause = playPauseBtn.querySelector('.icon-pause');
   const audioSeek = document.getElementById('audio-seek');
+  const seekFill = document.getElementById('seek-fill');
   const currentTimeEl = document.getElementById('current-time');
   const totalTimeEl = document.getElementById('total-time');
   const waveformBarsWrap = document.getElementById('waveform-bars');
   const heroPlayCta = document.getElementById('hero-play-cta');
 
-  // Mini player elements
   const miniPlayer = document.getElementById('mini-player');
   const miniPlayBtn = document.getElementById('mini-play-btn');
   const miniIconPlay = miniPlayBtn.querySelector('.mini-icon-play');
   const miniIconPause = miniPlayBtn.querySelector('.mini-icon-pause');
   const miniTime = document.getElementById('mini-time');
 
-  // Generate decorative waveform bars
-  const BAR_COUNT = 44;
-  const barHeights = Array.from({ length: BAR_COUNT }, (_, i) => {
-    const wave = Math.sin(i * 0.45) * 0.35 + Math.cos(i * 0.9) * 0.25 + 0.55;
-    return Math.max(20, Math.min(96, Math.round(wave * 85)));
+  const BAR_COUNT = window.innerWidth < 480 ? 32 : 44;
+  const baseHeights = Array.from({ length: BAR_COUNT }, (_, i) => {
+    const wave = Math.sin(i * 0.48) * 0.35 + Math.cos(i * 0.92) * 0.25 + 0.55;
+    return Math.max(22, Math.min(92, Math.round(wave * 82)));
   });
 
   waveformBarsWrap.innerHTML = '';
-  const waveBars = barHeights.map((h) => {
+  const waveBars = baseHeights.map((h) => {
     const bar = document.createElement('span');
     bar.className = 'wave-bar';
     bar.style.height = `${h}%`;
@@ -200,6 +221,40 @@
     }
   });
 
+  // Tap directly on waveform bars to seek
+  waveformBarsWrap.addEventListener('click', (e) => {
+    const rect = waveformBarsWrap.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 97;
+    audio.currentTime = ratio * duration;
+    if (audio.paused) {
+      audio.play().catch(() => {});
+    }
+  });
+
+  let eqFrame = null;
+  function animateEqualizer(now) {
+    if (audio.paused) {
+      waveBars.forEach((b) => {
+        b.style.transform = 'scaleY(1)';
+      });
+      eqFrame = null;
+      return;
+    }
+    const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 97;
+    const activeIndex = Math.floor((audio.currentTime / duration) * waveBars.length);
+
+    waveBars.forEach((bar, idx) => {
+      if (idx <= activeIndex + 2 && idx >= activeIndex - 4) {
+        const bounce = 1 + 0.28 * Math.abs(Math.sin(now * 0.008 + idx * 0.7));
+        bar.style.transform = `scaleY(${bounce.toFixed(2)})`;
+      } else {
+        bar.style.transform = 'scaleY(1)';
+      }
+    });
+    eqFrame = requestAnimationFrame(animateEqualizer);
+  }
+
   audio.addEventListener('loadedmetadata', () => {
     if (Number.isFinite(audio.duration)) {
       totalTimeEl.textContent = formatTime(audio.duration);
@@ -209,6 +264,7 @@
   audio.addEventListener('play', () => {
     updatePlayIcons(true);
     miniPlayer.classList.remove('hidden');
+    if (!eqFrame) eqFrame = requestAnimationFrame(animateEqualizer);
   });
 
   audio.addEventListener('pause', () => {
@@ -218,13 +274,18 @@
   audio.addEventListener('ended', () => {
     updatePlayIcons(false);
     audioSeek.value = 0;
-    waveBars.forEach((b) => b.classList.remove('is-played', 'is-active'));
+    seekFill.style.width = '0%';
+    waveBars.forEach((b) => {
+      b.classList.remove('is-played');
+      b.style.transform = 'scaleY(1)';
+    });
   });
 
   audio.addEventListener('timeupdate', () => {
     const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 97;
     const progress = (audio.currentTime / duration) * 100;
     audioSeek.value = progress;
+    seekFill.style.width = `${progress}%`;
 
     const currentStr = formatTime(audio.currentTime);
     const totalStr = formatTime(duration);
@@ -235,13 +296,14 @@
     const activeIndex = Math.floor((progress / 100) * waveBars.length);
     waveBars.forEach((bar, idx) => {
       bar.classList.toggle('is-played', idx <= activeIndex);
-      bar.classList.toggle('is-active', idx === activeIndex);
     });
   });
 
   audioSeek.addEventListener('input', () => {
     const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 97;
-    audio.currentTime = (Number(audioSeek.value) / 100) * duration;
+    const pct = Number(audioSeek.value);
+    audio.currentTime = (pct / 100) * duration;
+    seekFill.style.width = `${pct}%`;
   });
 
   // Expandable voice note highlights
@@ -254,31 +316,52 @@
     voiceHighlights.classList.toggle('hidden', isExpanded);
   });
 
-  /* ---------------- 6. LOVE NOTES JAR ---------------- */
+  /* ---------------- 7. INTERACTIVE HEART TAPS & LOVE NOTES JAR ---------------- */
+  document.querySelectorAll('.reason-card').forEach((card) => {
+    card.addEventListener('click', (e) => {
+      const x = e.clientX || card.getBoundingClientRect().left + card.offsetWidth / 2;
+      const y = e.clientY || card.getBoundingClientRect().top + card.offsetHeight / 2;
+      spawnFloatingHearts(x, y, 5);
+    });
+  });
+
+  const heroFrame = document.getElementById('hero-frame');
+  if (heroFrame) {
+    heroFrame.addEventListener('click', (e) => {
+      const x = e.clientX || heroFrame.getBoundingClientRect().left + heroFrame.offsetWidth / 2;
+      const y = e.clientY || heroFrame.getBoundingClientRect().top + heroFrame.offsetHeight / 2;
+      spawnFloatingHearts(x, y, 6);
+    });
+  }
+
   const loveNotes = [
-    '"You are the best thing that has ever happened to me."',
+    '"Mangalam, you are the best thing that has ever happened to me."',
     '"I hope this year brings you millions of reasons to smile — and one of them should be me."',
     '"I love your protective side, and I love how deeply you care ♥️"',
     '"I love how effortlessly even your voice can make my day."',
     '"Wishing every single thing you have been working on works out beautifully for you."',
     '"Sending you a million hugs, kisses, aur bahut bahut bahut saara pyaar 🫂♥️"',
-    '"I love you simply because you\'re you, and I wouldn\'t want you to be anyone else."',
+    '"I love you simply because you\'re you, Mangalam, and I wouldn\'t want you to be anyone else."',
   ];
 
   const loveNoteDisplay = document.getElementById('love-note-display');
   const nextNoteBtn = document.getElementById('next-note-btn');
   let noteIndex = 0;
 
-  nextNoteBtn.addEventListener('click', () => {
+  nextNoteBtn.addEventListener('click', (e) => {
     noteIndex = (noteIndex + 1) % loveNotes.length;
+    const rect = nextNoteBtn.getBoundingClientRect();
+    spawnFloatingHearts(e.clientX || rect.left + rect.width / 2, e.clientY || rect.top, 4);
     loveNoteDisplay.style.opacity = '0';
+    loveNoteDisplay.style.transform = 'translateY(4px)';
     setTimeout(() => {
       loveNoteDisplay.textContent = loveNotes[noteIndex];
       loveNoteDisplay.style.opacity = '1';
-    }, 180);
+      loveNoteDisplay.style.transform = 'translateY(0)';
+    }, 190);
   });
 
-  /* ---------------- 7. PHOTO LIGHTBOX ---------------- */
+  /* ---------------- 8. PHOTO LIGHTBOX ---------------- */
   const photoCards = Array.from(document.querySelectorAll('.photo-card'));
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
@@ -330,20 +413,25 @@
     if (e.key === 'ArrowRight') showLightbox(currentPhotoIndex + 1);
   });
 
-  // Mobile swipe support inside lightbox
+  // Mobile swipe left/right/down inside lightbox
   let touchStartX = 0;
+  let touchStartY = 0;
   lightbox.addEventListener('touchstart', (e) => {
     touchStartX = e.changedTouches[0].screenX;
+    touchStartY = e.changedTouches[0].screenY;
   }, { passive: true });
 
   lightbox.addEventListener('touchend', (e) => {
-    const diff = e.changedTouches[0].screenX - touchStartX;
-    if (Math.abs(diff) > 45) {
-      showLightbox(diff > 0 ? currentPhotoIndex - 1 : currentPhotoIndex + 1);
+    const diffX = e.changedTouches[0].screenX - touchStartX;
+    const diffY = e.changedTouches[0].screenY - touchStartY;
+    if (Math.abs(diffY) > 75 && Math.abs(diffY) > Math.abs(diffX)) {
+      closeLightbox();
+    } else if (Math.abs(diffX) > 42) {
+      showLightbox(diffX > 0 ? currentPhotoIndex - 1 : currentPhotoIndex + 1);
     }
   }, { passive: true });
 
-  /* ---------------- 8. BLOW OUT CANDLES INTERACTION ---------------- */
+  /* ---------------- 9. BLOW OUT CANDLES INTERACTION ---------------- */
   const cakeIllustration = document.getElementById('cake-illustration');
   const blowCandlesBtn = document.getElementById('blow-candles-btn');
   const wishRevealed = document.getElementById('wish-revealed');
@@ -356,7 +444,7 @@
       wishRevealed.classList.remove('hidden');
       blowCandlesBtn.querySelector('span').textContent = 'Relight Candles 🕯️';
       const rect = cakeIllustration.getBoundingClientRect();
-      launchConfetti(rect.left + rect.width / 2, rect.top + 20, 140);
+      launchConfetti(rect.left + rect.width / 2, rect.top + 20, 150);
     } else {
       candlesBlown = false;
       cakeIllustration.classList.remove('is-blown');
