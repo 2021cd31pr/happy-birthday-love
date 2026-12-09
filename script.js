@@ -98,18 +98,14 @@
     const w = window.innerWidth;
     const h = window.innerHeight;
 
-    // Trigger corner popper emoji animations
     popperLeft.classList.remove('is-popping');
     popperRight.classList.remove('is-popping');
     void popperLeft.offsetWidth;
     popperLeft.classList.add('is-popping');
     popperRight.classList.add('is-popping');
 
-    // Left cannon shooting up-right (-78 deg to -25 deg)
     addCannonStream(32, h - 32, -1.35, -0.42, 75);
-    // Right cannon shooting up-left (-155 deg to -102 deg)
     addCannonStream(w - 32, h - 32, -2.72, -1.78, 75);
-    // Center sparkle burst
     addCannonStream(w / 2, h * 0.45, -Math.PI, Math.PI, 45);
   }
 
@@ -162,9 +158,9 @@
   const floatingAudioLabel = document.getElementById('floating-audio-label');
 
   function syncFloatingAudioPill() {
-    if (activeStage !== 3 && !audio.paused) {
+    if (activeStage !== 4 && !audio.paused) {
       floatingAudioPill.classList.remove('hidden');
-    } else if (activeStage === 3 || audio.ended) {
+    } else if (activeStage === 4 || audio.ended) {
       floatingAudioPill.classList.add('hidden');
     }
   }
@@ -190,17 +186,16 @@
     goToStage(1);
   });
 
-  /* ---------------- 4. STAGE 1: CAKE & CANDLES (NO RELIGHT BTN + VIBRATION) ---------------- */
+  /* ---------------- 4. STAGE 1: CAKE & CANDLES (NO RELIGHT, VIBRATION) ---------------- */
   const cakeBox = document.getElementById('cake-box');
   const cakeStageCard = document.getElementById('cake-stage-card');
   const blowBtn = document.getElementById('blow-btn');
-  const toPhotosBtn = document.getElementById('to-photos-btn');
+  const toBalloonsBtn = document.getElementById('to-balloons-btn');
   const cakeWishMsg = document.getElementById('cake-wish-msg');
   const cakeHint = document.getElementById('cake-hint');
 
   blowBtn.addEventListener('click', () => {
-    // Celebratory haptic vibration when blowing candles
-    vibratePattern([55, 35, 95, 45, 170]);
+    vibratePattern([60, 35, 95, 45, 175]);
 
     cakeBox.classList.add('is-blown');
     cakeStageCard.classList.remove('is-shaking');
@@ -209,18 +204,53 @@
 
     cakeWishMsg.classList.remove('hidden');
     blowBtn.classList.add('hidden');
-    toPhotosBtn.classList.remove('hidden');
+    toBalloonsBtn.classList.remove('hidden');
     cakeHint.textContent = 'Wish locked in for 10 December ✨';
 
     launchPartyPoppers();
   });
 
-  toPhotosBtn.addEventListener('click', () => {
+  toBalloonsBtn.addEventListener('click', () => {
     vibratePattern(15);
     goToStage(2);
   });
 
-  /* ---------------- 5. STAGE 2: IMAGES STORY DECK ---------------- */
+  /* ---------------- 5. STAGE 2: POP THE BALLOONS ---------------- */
+  const balloonButtons = Array.from(document.querySelectorAll('.balloon-btn'));
+  const poppedWordsWrap = document.getElementById('popped-words');
+  const toPhotosBtn = document.getElementById('to-photos-btn');
+  const balloonHint = document.getElementById('balloon-hint');
+  let poppedCount = 0;
+
+  balloonButtons.forEach((b) => {
+    b.addEventListener('click', () => {
+      if (b.classList.contains('is-popped')) return;
+      vibratePattern([30, 20, 45]);
+      b.classList.add('is-popped');
+      poppedCount += 1;
+
+      const rect = b.getBoundingClientRect();
+      addCannonStream(rect.left + rect.width / 2, rect.top + rect.height / 2, -Math.PI, Math.PI, 30);
+
+      const chip = document.createElement('span');
+      chip.className = 'popped-chip';
+      chip.textContent = b.dataset.word;
+      poppedWordsWrap.appendChild(chip);
+
+      if (poppedCount === balloonButtons.length) {
+        balloonHint.textContent = 'You popped every balloon — just for you, Manglam! ♥';
+        toPhotosBtn.classList.remove('hidden');
+        launchPartyPoppers();
+      }
+    });
+  });
+
+  toPhotosBtn.addEventListener('click', () => {
+    vibratePattern(15);
+    goToStage(3);
+  });
+
+  /* ---------------- 6. STAGE 3: TACTILE POLAROID STACK (9 PHOTOS) ---------------- */
   const photos = [
     { src: 'assets/photos/photo-1.jpg', caption: 'Riding into every adventure with you' },
     { src: 'assets/photos/photo-2.jpg', caption: 'My warmest place, even in the mountains' },
@@ -279,7 +309,7 @@
     }
   }, { passive: true });
 
-  /* ---------------- 6. STAGE 3: VOICE NOTE PLAYER ---------------- */
+  /* ---------------- 7. STAGE 4: VOICE NOTE PLAYER ---------------- */
   const voiceBox = document.getElementById('voice-box');
   const playBtn = document.getElementById('play-btn');
   const iconPlay = playBtn.querySelector('.icon-play');
@@ -412,7 +442,7 @@
     if (e.target === highlightsModal) highlightsModal.classList.add('hidden');
   });
 
-  /* ---------------- 7. STAGE 4: TEXT CARDS STACK ---------------- */
+  /* ---------------- 8. STAGE 5: TEXT CARDS STACK ---------------- */
   const textCards = [
     {
       emoji: '✨',
@@ -514,10 +544,10 @@
   });
 
   document.addEventListener('keydown', (e) => {
-    if (activeStage === 2) {
+    if (activeStage === 3) {
       if (e.key === 'ArrowLeft') renderPhoto(photoIdx - 1);
       if (e.key === 'ArrowRight') renderPhoto(photoIdx + 1);
-    } else if (activeStage === 4) {
+    } else if (activeStage === 5) {
       if (e.key === 'ArrowLeft') renderTextCard(cardIdx - 1);
       if (e.key === 'ArrowRight') renderTextCard(cardIdx + 1);
     }

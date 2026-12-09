@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>Happy Birthday, Manglam ♥ | 10 Dec</title>
   <meta name="description" content="Happy Birthday Manglam — 10 December. A baby pink glassmorphism birthday surprise." />
   <meta name="theme-color" content="#ffdce7" />
@@ -16,10 +19,10 @@
   />
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎀</text></svg>" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
-  <!-- Layered Baby Pink Aurora, Glass Orbs & Party Popper Canvases -->
+  <!-- Layered Baby Pink Aurora, 3D Glass Orbs & Party Popper Canvases -->
   <div class="pink-aurora" aria-hidden="true">
     <span class="pink-blob blob-1"></span>
     <span class="pink-blob blob-2"></span>
@@ -31,26 +34,26 @@
   <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
-  <!-- Corner Party Popper Icons (Animate on Pop) -->
+  <!-- Twin Corner Party Poppers -->
   <div id="popper-left" class="party-popper popper-left" aria-hidden="true">🎉</div>
   <div id="popper-right" class="party-popper popper-right" aria-hidden="true">🎉</div>
 
-  <!-- Floating Mini Audio Toggle (Only visible while playing away from voice stage) -->
+  <!-- Minimal Floating Audio Pill (Only shown while audio plays outside voice stage) -->
   <button id="floating-audio-pill" class="floating-audio-pill hidden" type="button" aria-label="Toggle voice note">
     <span class="audio-dot"></span>
     <span id="floating-audio-label">Pause Voice</span>
   </button>
 
-  <!-- Hidden Audio Element Shared Across Stages -->
+  <!-- Shared Voice Note Audio -->
   <audio id="birthday-audio" preload="metadata" playsinline>
     <source src="assets/audio/voice-note.mp3" type="audio/mpeg" />
     <source src="assets/audio/voice-note.m4a" type="audio/mp4" />
   </audio>
 
-  <!-- Single-Screen Zero-Scroll Interactive Stage Viewport -->
+  <!-- Zero-Scroll Single-Screen Interactive Stage (No Top Nav Bar) -->
   <main class="stage-viewport" id="stage-viewport">
 
-    <!-- STAGE 0: OPENING SURPRISE CARD -->
+    <!-- STAGE 0: OPENING SURPRISE -->
     <section class="stage is-active" data-stage="0" aria-label="Opening Birthday Card">
       <div class="stage-card glass-panel intro-card">
         <div class="wax-heart" aria-hidden="true">♥</div>
@@ -73,7 +76,7 @@
       <div class="stage-card glass-panel cake-stage-card" id="cake-stage-card">
         <span class="date-chip">10 December · Make A Wish</span>
         <h2 class="stage-title">Make a Wish, Manglam</h2>
-        <p class="stage-sub" id="cake-hint">Close your eyes, make a birthday wish, and blow out the candles.</p>
+        <p class="stage-sub" id="cake-hint">Close your eyes, make a wish, and tap to blow out the candles.</p>
 
         <div class="cake-box" id="cake-box" aria-hidden="true">
           <span class="orbit-sparkle sp-1">✨</span>
@@ -123,15 +126,60 @@
           <button id="blow-btn" class="btn-pink btn-full" type="button">
             <span>Blow Out Candles ✨</span>
           </button>
-          <button id="to-photos-btn" class="btn-pink btn-full hidden" type="button">
-            <span>Next: Our Memories 📸 →</span>
+          <button id="to-balloons-btn" class="btn-pink btn-full hidden" type="button">
+            <span>Pop the Balloons 🎈 →</span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- STAGE 2: IMAGES STORY DECK (ALL 9 PHOTOS, NO SCROLL) -->
-    <section class="stage" data-stage="2" aria-label="Our Favorite Memories">
+    <!-- STAGE 2: POP THE BALLOONS (KOIKOI-STYLE INTERACTIVE MOMENT) -->
+    <section class="stage" data-stage="2" aria-label="Pop the Birthday Balloons">
+      <div class="stage-card glass-panel balloon-stage-card">
+        <span class="date-chip">10 December · Pop To Reveal</span>
+        <h2 class="stage-title">Pop the Balloons ♥</h2>
+        <p class="stage-sub" id="balloon-hint">Tap each baby-pink balloon to reveal a birthday message for you.</p>
+
+        <div class="balloons-arena" id="balloons-arena">
+          <button class="balloon-btn b1" data-word="You" type="button" aria-label="Pop balloon 1">
+            <span class="balloon-gloss"></span>
+            <span class="balloon-knot"></span>
+            <span class="balloon-string"></span>
+          </button>
+          <button class="balloon-btn b2" data-word="Are" type="button" aria-label="Pop balloon 2">
+            <span class="balloon-gloss"></span>
+            <span class="balloon-knot"></span>
+            <span class="balloon-string"></span>
+          </button>
+          <button class="balloon-btn b3" data-word="My" type="button" aria-label="Pop balloon 3">
+            <span class="balloon-gloss"></span>
+            <span class="balloon-knot"></span>
+            <span class="balloon-string"></span>
+          </button>
+          <button class="balloon-btn b4" data-word="Whole" type="button" aria-label="Pop balloon 4">
+            <span class="balloon-gloss"></span>
+            <span class="balloon-knot"></span>
+            <span class="balloon-string"></span>
+          </button>
+          <button class="balloon-btn b5" data-word="World ♥" type="button" aria-label="Pop balloon 5">
+            <span class="balloon-gloss"></span>
+            <span class="balloon-knot"></span>
+            <span class="balloon-string"></span>
+          </button>
+        </div>
+
+        <div id="popped-words" class="popped-words" aria-live="polite"></div>
+
+        <div class="stage-actions">
+          <button id="to-photos-btn" class="btn-pink btn-full hidden" type="button">
+            <span>Relive Our Memories 📸 →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: TACTILE POLAROID PHOTO STACK (ALL 9 PHOTOS) -->
+    <section class="stage" data-stage="3" aria-label="Our Favorite Memories">
       <div class="stage-card glass-panel gallery-stage-card">
         <div class="gallery-header">
           <div>
@@ -142,6 +190,8 @@
         </div>
 
         <div class="photo-deck" id="photo-deck">
+          <div class="polaroid-back back-1" aria-hidden="true"></div>
+          <div class="polaroid-back back-2" aria-hidden="true"></div>
           <button id="photo-prev" class="deck-arrow deck-prev" type="button" aria-label="Previous photo">‹</button>
           <div class="polaroid-frame glass-inner" id="polaroid-frame">
             <img id="deck-img" src="assets/photos/photo-1.jpg" alt="Memory 1" />
@@ -153,14 +203,14 @@
         <div id="photo-dots" class="dots-row" aria-hidden="true"></div>
 
         <div class="stage-actions row-actions">
-          <button class="btn-glass" data-go="1" type="button">← Cake</button>
-          <button class="btn-pink" data-go="3" type="button">Next: Voice Note 🎙️ →</button>
+          <button class="btn-glass" data-go="2" type="button">← Balloons</button>
+          <button class="btn-pink" data-go="4" type="button">Voice Note 🎙️ →</button>
         </div>
       </div>
     </section>
 
-    <!-- STAGE 3: VOICE NOTE -->
-    <section class="stage" data-stage="3" aria-label="Voice Note For Manglam">
+    <!-- STAGE 4: VOICE NOTE -->
+    <section class="stage" data-stage="4" aria-label="Voice Note For Manglam">
       <div class="stage-card glass-panel voice-stage-card">
         <span class="date-chip">Press Play</span>
         <h2 class="stage-title">A Voice Note For You</h2>
@@ -208,14 +258,14 @@
         </div>
 
         <div class="stage-actions row-actions">
-          <button class="btn-glass" data-go="2" type="button">← Photos</button>
-          <button class="btn-pink" data-go="4" type="button">Next: Love Cards 💌 →</button>
+          <button class="btn-glass" data-go="3" type="button">← Photos</button>
+          <button class="btn-pink" data-go="5" type="button">Love Cards 💌 →</button>
         </div>
       </div>
     </section>
 
-    <!-- STAGE 4: TEXT CARDS (REASONS + BIRTHDAY WISHES, NO SCROLL) -->
-    <section class="stage" data-stage="4" aria-label="Love Text Cards For Manglam">
+    <!-- STAGE 5: TEXT CARDS (REASONS + 10 DEC LETTER) -->
+    <section class="stage" data-stage="5" aria-label="Love Text Cards For Manglam">
       <div class="stage-card glass-panel cards-stage-card">
         <div class="gallery-header">
           <div>
@@ -241,7 +291,7 @@
         </div>
 
         <div class="stage-actions row-actions">
-          <button class="btn-glass" data-go="3" type="button">← Voice</button>
+          <button class="btn-glass" data-go="4" type="button">← Voice</button>
           <button id="celebrate-again-btn" class="btn-pink" type="button">Pop Confetti 🎉</button>
         </div>
       </div>
@@ -263,6 +313,6 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
